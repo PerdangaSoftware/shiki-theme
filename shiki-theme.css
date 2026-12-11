@@ -102,13 +102,13 @@
   --color-dropped: var(--red);
 
   /* TV channels: Edit channel URLs here */
-  --tv-channel-1: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-1.gif"); 
+  --tv-channel-1: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-1.gif");
   --tv-channel-2: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-2.gif");
-  --tv-channel-3: url("https://i.ibb.co/9msS2SbN/171318.gif");
+  --tv-channel-3: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-3.gif");
   --tv-channel-4: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-4.gif");
   --tv-channel-5: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-5.gif");
   --tv-channel-6: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-6.gif");
-  --tv-channel-7: url("https://i.ibb.co/ZRYR1Spn/gto-vaporwave-onizuka.gif");
+  --tv-channel-7: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-7.gif");
 }
 
 
@@ -599,6 +599,7 @@ p,
   position: relative;
   border-radius: 0 !important;
   transform: translateZ(0);
+  will-change: transform;
   transition:
     transform var(--duration) var(--ease-snap),
     filter var(--duration) var(--ease-ui),
@@ -1066,6 +1067,7 @@ html::after {
       transparent 4px
     );
   opacity: 0.75;
+  will-change: opacity;
 }
 
 
@@ -1136,6 +1138,8 @@ body.p-profiles-show::before {
   height: 132px !important;
   display: block !important;
   pointer-events: none !important;
+  will-change: filter, opacity;
+  contain: layout paint style;
 
   padding: 8px 8px 24px 8px !important;
   border: 2px solid #040608 !important;
@@ -1144,8 +1148,9 @@ body.p-profiles-show::before {
 
   background-origin: padding-box, content-box, content-box, content-box !important;
   background-clip: padding-box, content-box, content-box, content-box !important;
-  background-size: 8px 8px, 100% 100%, 100% 100%, 100% 100% !important;
+  background-size: 8px 8px, 100% 100%, 100% 100%, cover !important;
   background-repeat: no-repeat, no-repeat, repeat, no-repeat !important;
+  image-rendering: auto !important;
 
   filter: saturate(0.82) contrast(1.10) brightness(0.90) !important;
   box-shadow:
@@ -1213,28 +1218,31 @@ body.p-profiles-show::after {
 /* =================================================================
    26. POSTER COLLECTION
    ================================================================= */
-body.p-profiles-show .profile-head::after, 
+body.p-profiles-show .profile-head::after,
 body.p-profiles-show .c-brief::after,
-body.p-profiles-show .c-brief::before, 
-body.p-profiles-show .l-page::before, 
+body.p-profiles-show .c-brief::before,
+body.p-profiles-show .l-page::before,
 body.p-profiles-show .l-page::after,
 body.p-profiles-show .profile-content::before,
-body.p-profiles-show .l-footer::before, 
+body.p-profiles-show .l-footer::before,
 body.p-profiles-show .l-footer::after,
 body.p-profiles-show .profile-content::after {
   content: "" !important;
   position: fixed !important;
-  z-index: 1 !important; 
-  pointer-events: none !important; 
-  display: block !important; 
+  z-index: 1 !important;
+  pointer-events: none !important;
+  display: block !important;
   visibility: visible !important;
-  width: 150px !important; 
+  width: 150px !important;
   height: 211px !important;
   border: 4px solid var(--line) !important;
   outline: 1px solid var(--black) !important;
   clear: none !important;
   margin: 0 !important;
   animation: sys-float-smooth 3s infinite alternate ease-in-out !important;
+  will-change: transform;
+  backface-visibility: hidden;
+  contain: layout paint style;
 }
 
 @keyframes sys-float-smooth {
@@ -1262,20 +1270,20 @@ body.p-profiles-show .c-brief::before { animation-delay: -1.2s !important; }
 body.p-profiles-show .profile-content::before { animation-delay: -2.8s !important; }
 body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important; }
 
-/* Column 1 (Left) */
-body.p-profiles-show .profile-head::after { left: 20px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-akira-1.png") center/cover no-repeat !important; }
-body.p-profiles-show .l-page::before { left: 20px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-akira-2.jpg") center/cover no-repeat !important; }
-body.p-profiles-show .l-footer::before { left: 20px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-ghost-in-the-shell.png") center/cover no-repeat !important; }
+@media screen and (min-width: 1201px) {
+  body.p-profiles-show .profile-head::after { left: 20px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-akira-1.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .l-page::before { left: 20px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-akira-2.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .l-footer::before { left: 20px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-ghost-in-the-shell.jpg") center/cover no-repeat !important; }
+}
 
-/* Column 2 (Center-left) */
-body.p-profiles-show .c-brief::after { left: 190px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-01.jpg") center/cover no-repeat !important; }
-body.p-profiles-show .l-page::after { left: 190px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-02.jpg") center/cover no-repeat !important; }
-body.p-profiles-show .l-footer::after { left: 190px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-03.jpg") center/cover no-repeat !important; }
-
-/* Column 3 (Default for viewports > 2250px) */
-body.p-profiles-show .c-brief::before { left: 360px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-nausicaa.png") center/cover no-repeat !important; }
-body.p-profiles-show .profile-content::before { left: 360px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-04.jpg") center/cover no-repeat !important; }
-body.p-profiles-show .profile-content::after { left: 360px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-05.png") center/cover no-repeat !important; }
+@media screen and (min-width: 1551px) {
+  body.p-profiles-show .c-brief::after { left: 190px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-01.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .l-page::after { left: 190px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-02.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .l-footer::after { left: 190px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-03.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .c-brief::before { left: 360px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-nausicaa.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .profile-content::before { left: 360px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-04.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .profile-content::after { left: 360px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-05.jpg") center/cover no-repeat !important; }
+}
 
 
 /* =================================================================
