@@ -1515,3 +1515,132 @@ body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+
+/* =================================================================
+   30. VHS BOOT INTRO - ANIME PAGES
+   ================================================================= */
+
+body.p-animes-show::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  background-color: rgba(5, 7, 10, 0.38);
+  background-image:
+    linear-gradient(180deg, transparent 0 42%, rgba(215,224,234,0.16) 46% 54%, rgba(143,180,216,0.09) 54% 58%, transparent 62% 100%),
+    repeating-linear-gradient(0deg, rgba(215,224,234,0.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(143,180,216,0.05) 0 2px, rgba(0,0,0,0.10) 2px 6px);
+  background-size: 100% 300%, 100% 100%, 11px 100%;
+  background-repeat: no-repeat, repeat, repeat;
+  will-change: transform, opacity;
+  animation:
+    vhs-static 260ms steps(1, end) 6,
+    vhs-power-on 520ms var(--ease-snap) both,
+    vhs-fade-out 1.7s linear forwards;
+}
+
+@keyframes vhs-power-on {
+  0% {
+    transform: scaleY(0.006);
+    filter: brightness(4) saturate(0.2);
+  }
+  55% {
+    transform: scaleY(1.03);
+    filter: brightness(2);
+  }
+  100% {
+    transform: scaleY(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes vhs-static {
+  0% { background-position: 0 100%, 0 0, 0 0; }
+  20% { background-position: 0 74%, -1px 0, 2px 0; }
+  40% { background-position: 0 52%, 2px 0, -3px 0; }
+  60% { background-position: 0 30%, -2px 0, 4px 0; }
+  80% { background-position: 0 10%, 1px 0, -5px 0; }
+  100% { background-position: 0 0%, 0 0, 0 0; }
+}
+
+@keyframes vhs-fade-out {
+  0%, 72% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+body.p-animes-show::after {
+  content: "TRACKING";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 99999;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  padding: 16px 30px;
+  font-family: var(--font-ui);
+  font-size: 30px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--paper);
+  border: 2px solid transparent;
+  background: rgba(9, 13, 20, 0.88);
+  box-shadow: 7px 7px 0 var(--black);
+  text-shadow: 0 0 14px var(--steel-glow);
+  will-change: opacity, transform;
+  animation: vhs-stamp 1.9s steps(1, end) 320ms both;
+}
+
+@keyframes vhs-stamp {
+  0% {
+    content: "TRACKING";
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    border-color: transparent;
+  }
+  2%, 13% {
+    content: "TRACKING";
+    opacity: 1;
+    transform: translate(-52%, -50%) skewX(-2deg);
+    border-color: var(--line-bright);
+  }
+  14%, 25% {
+    content: "TRACKING";
+    opacity: 1;
+    transform: translate(-48%, -51%) skewX(1.5deg);
+    border-color: var(--line-bright);
+  }
+  26%, 37% {
+    content: "TRACKING..";
+    opacity: 1;
+    transform: translate(-51%, -49%) skewX(-1deg);
+    border-color: var(--steel-dark);
+  }
+  38%, 49% {
+    content: "TRACKING...";
+    opacity: 1;
+    transform: translate(-50%, -50%) skewX(2deg);
+    border-color: var(--steel);
+  }
+  50%, 84% {
+    content: ">> PLAY";
+    opacity: 1;
+    color: var(--amber);
+    transform: translate(-50%, -50%);
+    border-color: var(--amber);
+    text-shadow: 0 0 18px rgba(241,167,74,0.55);
+  }
+  85%, 100% {
+    content: ">> PLAY";
+    opacity: 0;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  body.p-animes-show::after {
+    font-size: 16px;
+    letter-spacing: 3px;
+    padding: 10px 16px;
+  }
+}
