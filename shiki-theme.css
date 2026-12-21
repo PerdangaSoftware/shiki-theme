@@ -1518,15 +1518,16 @@ body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important
 
 
 /* =================================================================
-   30. VCR OSD — ANALOG PLAY MODULE (ANIME PAGES)
+   30. VCR OSD — ANALOG PLAY MODULE
    ================================================================= */
 
-body.p-animes-show::before {
+/* REC indicator above the CRT TV on profile pages */
+body.p-profiles-show .profile-head .c-brief header::before {
   content: "● REC";
   position: fixed;
-  top: 78px;
-  right: 20px;
-  z-index: 99995;
+  right: 22px;
+  bottom: 166px;
+  z-index: 99997;
   pointer-events: none;
   font-family: var(--font-ui);
   font-size: 11px;
@@ -1539,6 +1540,32 @@ body.p-animes-show::before {
 @keyframes rec-blink {
   0%, 55% { opacity: 1; }
   56%, 100% { opacity: 0.12; }
+}
+
+@media screen and (min-width: 721px) and (max-width: 2250px) {
+  body.p-profiles-show .profile-head .c-brief header::before {
+    right: 15px;
+    bottom: 141px;
+  }
+}
+
+@media screen and (min-width: 721px) and (max-height: 860px) {
+  body.p-profiles-show .profile-head .c-brief header::before {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  body.p-profiles-show .profile-head .c-brief header::before {
+    right: 10px;
+    bottom: 107px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  body.p-profiles-show .profile-head .c-brief header::before {
+    display: none;
+  }
 }
 
 body.p-animes-show a.b-watch_banner {
@@ -1570,34 +1597,6 @@ body.p-animes-show a.b-watch_banner:hover {
     6px 6px 0 var(--black),
     0 0 22px rgba(241, 167, 74, 0.22),
     inset 0 0 22px rgba(0, 0, 0, 0.45) !important;
-}
-
-body.p-animes-show .b-watch_banner__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  flex: none;
-  background: var(--night-0);
-  border: 1px solid var(--line-bright);
-  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.6);
-}
-
-body.p-animes-show .b-watch_banner__icon .play {
-  width: 0;
-  height: 0;
-  border: none !important;
-  border-left: 13px solid var(--amber) !important;
-  border-top: 8px solid transparent !important;
-  border-bottom: 8px solid transparent !important;
-  background: none !important;
-  filter: drop-shadow(0 0 6px rgba(241, 167, 74, 0.45));
-  transition: filter var(--duration-fast) var(--ease-ui);
-}
-
-body.p-animes-show a.b-watch_banner:hover .b-watch_banner__icon .play {
-  filter: drop-shadow(0 0 10px rgba(241, 167, 74, 0.75));
 }
 
 body.p-animes-show .b-watch_banner__title {
@@ -1652,27 +1651,9 @@ body.p-animes-show a.b-watch_banner:hover::after {
 }
 
 @media screen and (max-width: 720px) {
-  body.p-animes-show::before {
-    top: auto;
-    bottom: 12px;
-    right: 12px;
-    font-size: 10px;
-  }
-
   body.p-animes-show a.b-watch_banner {
     padding: 10px 12px !important;
     gap: 10px;
-  }
-
-  body.p-animes-show .b-watch_banner__icon {
-    width: 32px;
-    height: 32px;
-  }
-
-  body.p-animes-show .b-watch_banner__icon .play {
-    border-left-width: 10px !important;
-    border-top-width: 6px !important;
-    border-bottom-width: 6px !important;
   }
 
   body.p-animes-show .b-watch_banner__title {
