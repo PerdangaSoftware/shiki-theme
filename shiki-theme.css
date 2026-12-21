@@ -1518,129 +1518,164 @@ body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important
 
 
 /* =================================================================
-   30. VHS BOOT INTRO - ANIME PAGES
+   30. VCR OSD — ANALOG PLAY MODULE (ANIME PAGES)
    ================================================================= */
 
 body.p-animes-show::before {
-  content: "";
+  content: "● REC";
   position: fixed;
-  inset: 0;
-  z-index: 99999;
+  top: 78px;
+  right: 20px;
+  z-index: 99995;
   pointer-events: none;
-  background-color: rgba(5, 7, 10, 0.38);
-  background-image:
-    linear-gradient(180deg, transparent 0 42%, rgba(215,224,234,0.16) 46% 54%, rgba(143,180,216,0.09) 54% 58%, transparent 62% 100%),
-    repeating-linear-gradient(0deg, rgba(215,224,234,0.07) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(143,180,216,0.05) 0 2px, rgba(0,0,0,0.10) 2px 6px);
-  background-size: 100% 300%, 100% 100%, 11px 100%;
-  background-repeat: no-repeat, repeat, repeat;
-  will-change: transform, opacity;
-  animation:
-    vhs-static 260ms steps(1, end) 6,
-    vhs-power-on 520ms var(--ease-snap) both,
-    vhs-fade-out 1.7s linear forwards;
-}
-
-@keyframes vhs-power-on {
-  0% {
-    transform: scaleY(0.006);
-    filter: brightness(4) saturate(0.2);
-  }
-  55% {
-    transform: scaleY(1.03);
-    filter: brightness(2);
-  }
-  100% {
-    transform: scaleY(1);
-    filter: brightness(1);
-  }
-}
-
-@keyframes vhs-static {
-  0% { background-position: 0 100%, 0 0, 0 0; }
-  20% { background-position: 0 74%, -1px 0, 2px 0; }
-  40% { background-position: 0 52%, 2px 0, -3px 0; }
-  60% { background-position: 0 30%, -2px 0, 4px 0; }
-  80% { background-position: 0 10%, 1px 0, -5px 0; }
-  100% { background-position: 0 0%, 0 0, 0 0; }
-}
-
-@keyframes vhs-fade-out {
-  0%, 72% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-body.p-animes-show::after {
-  content: "TRACKING";
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: 99999;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  padding: 16px 30px;
   font-family: var(--font-ui);
-  font-size: 30px;
-  letter-spacing: 6px;
-  text-transform: uppercase;
-  color: var(--paper);
-  border: 2px solid transparent;
-  background: rgba(9, 13, 20, 0.88);
-  box-shadow: 7px 7px 0 var(--black);
-  text-shadow: 0 0 14px var(--steel-glow);
-  will-change: opacity, transform;
-  animation: vhs-stamp 1.9s steps(1, end) 320ms both;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--red);
+  text-shadow: 0 0 8px rgba(216, 102, 109, 0.55);
+  animation: rec-blink 1.6s steps(1, end) infinite;
 }
 
-@keyframes vhs-stamp {
-  0% {
-    content: "TRACKING";
-    opacity: 0;
-    transform: translate(-50%, -50%);
-    border-color: transparent;
-  }
-  2%, 13% {
-    content: "TRACKING";
-    opacity: 1;
-    transform: translate(-52%, -50%) skewX(-2deg);
-    border-color: var(--line-bright);
-  }
-  14%, 25% {
-    content: "TRACKING";
-    opacity: 1;
-    transform: translate(-48%, -51%) skewX(1.5deg);
-    border-color: var(--line-bright);
-  }
-  26%, 37% {
-    content: "TRACKING..";
-    opacity: 1;
-    transform: translate(-51%, -49%) skewX(-1deg);
-    border-color: var(--steel-dark);
-  }
-  38%, 49% {
-    content: "TRACKING...";
-    opacity: 1;
-    transform: translate(-50%, -50%) skewX(2deg);
-    border-color: var(--steel);
-  }
-  50%, 84% {
-    content: ">> PLAY";
-    opacity: 1;
-    color: var(--amber);
-    transform: translate(-50%, -50%);
-    border-color: var(--amber);
-    text-shadow: 0 0 18px rgba(241,167,74,0.55);
-  }
-  85%, 100% {
-    content: ">> PLAY";
-    opacity: 0;
-  }
+@keyframes rec-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.12; }
+}
+
+body.p-animes-show a.b-watch_banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px !important;
+  background:
+    repeating-linear-gradient(0deg, rgba(143, 180, 216, 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, var(--night-2), var(--night-1)) !important;
+  border: 2px solid var(--line-bright) !important;
+  border-radius: 0 !important;
+  box-shadow:
+    5px 5px 0 var(--black),
+    inset 0 0 22px rgba(0, 0, 0, 0.45) !important;
+  font-family: var(--font-ui) !important;
+  transition:
+    border-color var(--duration-fast) var(--ease-ui),
+    box-shadow var(--duration-fast) var(--ease-ui),
+    transform var(--duration-fast) var(--ease-snap);
+}
+
+body.p-animes-show a.b-watch_banner:hover {
+  border-color: var(--amber) !important;
+  transform: translate(-1px, -1px);
+  box-shadow:
+    6px 6px 0 var(--black),
+    0 0 22px rgba(241, 167, 74, 0.22),
+    inset 0 0 22px rgba(0, 0, 0, 0.45) !important;
+}
+
+body.p-animes-show .b-watch_banner__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  background: var(--night-0);
+  border: 1px solid var(--line-bright);
+  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+body.p-animes-show .b-watch_banner__icon .play {
+  width: 0;
+  height: 0;
+  border: none !important;
+  border-left: 13px solid var(--amber) !important;
+  border-top: 8px solid transparent !important;
+  border-bottom: 8px solid transparent !important;
+  background: none !important;
+  filter: drop-shadow(0 0 6px rgba(241, 167, 74, 0.45));
+  transition: filter var(--duration-fast) var(--ease-ui);
+}
+
+body.p-animes-show a.b-watch_banner:hover .b-watch_banner__icon .play {
+  filter: drop-shadow(0 0 10px rgba(241, 167, 74, 0.75));
+}
+
+body.p-animes-show .b-watch_banner__title {
+  font-family: var(--font-ui) !important;
+  font-size: 15px !important;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--paper) !important;
+}
+
+body.p-animes-show .b-watch_banner__subtitle {
+  font-family: var(--font-ui) !important;
+  font-size: 11px !important;
+  letter-spacing: 1px;
+  color: var(--text-muted) !important;
+}
+
+body.p-animes-show .b-watch_banner__arrow {
+  margin-left: auto;
+  color: var(--steel);
+  transition:
+    color var(--duration-fast) var(--ease-ui),
+    transform var(--duration-fast) var(--ease-snap);
+}
+
+body.p-animes-show a.b-watch_banner:hover .b-watch_banner__arrow {
+  color: var(--amber);
+  transform: translateX(3px);
+}
+
+body.p-animes-show a.b-watch_banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--amber) 50%, transparent);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  background-position: 120% 0;
+  opacity: 0;
+  transition:
+    background-position 640ms var(--ease-snap),
+    opacity var(--duration-fast) var(--ease-ui);
+}
+
+body.p-animes-show a.b-watch_banner:hover::after {
+  background-position: -20% 0;
+  opacity: 1;
 }
 
 @media screen and (max-width: 720px) {
-  body.p-animes-show::after {
-    font-size: 16px;
-    letter-spacing: 3px;
-    padding: 10px 16px;
+  body.p-animes-show::before {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+    font-size: 10px;
+  }
+
+  body.p-animes-show a.b-watch_banner {
+    padding: 10px 12px !important;
+    gap: 10px;
+  }
+
+  body.p-animes-show .b-watch_banner__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  body.p-animes-show .b-watch_banner__icon .play {
+    border-left-width: 10px !important;
+    border-top-width: 6px !important;
+    border-bottom-width: 6px !important;
+  }
+
+  body.p-animes-show .b-watch_banner__title {
+    font-size: 13px !important;
   }
 }
