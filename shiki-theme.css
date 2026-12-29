@@ -364,21 +364,32 @@ p,
 body.p-profiles-show .profile-head .c-info::after {
   content: "";
   position: fixed;
-  right: 222px;
-  bottom: 20px;
-  width: 156px;
-  height: 120px;
-  z-index: 99997;
+  right: 36px;
+  top: calc(50% - 160px);
+  width: 240px;
+  height: 320px;
+  z-index: 99995;
   pointer-events: none;
-  background-color: rgba(9, 13, 20, 0.88);
+  background-color: rgba(9, 13, 20, 0.90);
   background-image: url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/cyberbrain.svg");
-  background-size: contain;
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  border: 1px solid var(--line);
+  border: 2px solid var(--line-bright);
+  outline: 1px solid var(--black);
   box-shadow:
-    4px 4px 0 var(--black),
-    0 0 18px rgba(95, 137, 181, 0.14);
+    6px 6px 0 var(--black),
+    0 0 24px rgba(95, 137, 181, 0.16);
+}
+
+@media screen and (max-width: 2250px) {
+  body.p-profiles-show .profile-head .c-info::after {
+    top: auto;
+    right: 202px;
+    bottom: 15px;
+    width: 135px;
+    height: 180px;
+  }
 }
 
 @media screen and (max-width: 1440px) {

@@ -1,165 +1,202 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" width="220" height="170">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" width="240" height="320">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#f1a74a" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#f1a74a" stop-opacity="0.12" />
+      <stop offset="82%" stop-color="#5f89b5" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#090d14" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="frameClip">
+      <rect x="2" y="2" width="236" height="316" />
+    </clipPath>
+  </defs>
+
   <style>
-    .bg-grid {
-      stroke: rgba(95, 137, 181, 0.12);
-      stroke-width: 0.7;
+    .sector-lines {
+      stroke: #243449;
+      stroke-width: 0.9;
       fill: none;
     }
-    .brain-outline {
-      fill: rgba(95, 137, 181, 0.05);
-      stroke: #8fb4d8;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      animation: draw-outline 7s ease-in-out infinite;
-    }
-    .brain-folds {
+    .sector-accent {
+      stroke: #36506d;
+      stroke-width: 1.1;
       fill: none;
-      stroke: #5f89b5;
-      stroke-width: 1.3;
-      stroke-linecap: round;
-      stroke-linejoin: round;
       stroke-dasharray: 220;
       stroke-dashoffset: 220;
-      animation: draw-folds 7s ease-in-out infinite;
+      animation: draw-arch 9s ease-in-out infinite;
     }
-    .brain-stem {
+    .ring-outer {
       fill: none;
+      stroke: #5f89b5;
+      stroke-width: 1.6;
+      stroke-dasharray: 490;
+      stroke-dashoffset: 490;
+      animation: draw-ring 9s ease-in-out infinite;
+    }
+    .ring-inner {
+      fill: none;
+      stroke: #8fb4d8;
+      stroke-width: 1.1;
+      stroke-dasharray: 10 6 4 6;
+      transform-origin: 120px 154px;
+      animation: spin-ring 28s linear infinite;
+    }
+    .figure-fill {
+      fill: #0d131d;
+      fill-opacity: 0.92;
       stroke: #8fb4d8;
       stroke-width: 1.5;
       stroke-linecap: round;
-      stroke-dasharray: 140;
-      stroke-dashoffset: 140;
-      animation: draw-stem 7s ease-in-out infinite;
-    }
-    .cable-base {
-      fill: none;
-      stroke: #243449;
-      stroke-width: 1.6;
-      stroke-linecap: round;
       stroke-linejoin: round;
+      stroke-dasharray: 520;
+      stroke-dashoffset: 520;
+      animation: draw-figure 9s ease-in-out infinite;
     }
-    .cable-draw {
+    .figure-detail {
       fill: none;
       stroke: #5f89b5;
-      stroke-width: 1.4;
+      stroke-width: 1.1;
       stroke-linecap: round;
-      stroke-linejoin: round;
       stroke-dasharray: 180;
       stroke-dashoffset: 180;
-      animation: draw-cables 7s ease-in-out infinite;
+      animation: draw-detail 9s ease-in-out infinite;
     }
-    .pulse-steel {
+    .wire-steel {
       fill: none;
-      stroke: #8fb4d8;
-      stroke-width: 2;
+      stroke: #5f89b5;
+      stroke-width: 1.2;
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      animation: draw-wires 9s ease-in-out infinite;
+    }
+    .wire-red {
+      fill: none;
+      stroke: #d8666d;
+      stroke-width: 1.4;
+      stroke-dasharray: 340;
+      stroke-dashoffset: 340;
+      animation: draw-wires 9s ease-in-out infinite;
+    }
+    .wire-amber {
+      fill: none;
+      stroke: #f1a74a;
+      stroke-width: 1.3;
+      stroke-dasharray: 340;
+      stroke-dashoffset: 340;
+      animation: draw-wires 9s ease-in-out infinite;
+    }
+    .pulse-red {
+      fill: none;
+      stroke: #ff9aa2;
+      stroke-width: 2.2;
       stroke-linecap: round;
-      stroke-dasharray: 14 140;
-      stroke-dashoffset: 154;
-      animation: pulse-flow 2.2s linear infinite;
+      stroke-dasharray: 16 180;
+      stroke-dashoffset: 196;
+      animation: flow 2.6s linear infinite;
     }
     .pulse-amber {
       fill: none;
-      stroke: #f1a74a;
+      stroke: #ffd28a;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-dasharray: 14 190;
+      stroke-dashoffset: 204;
+      animation: flow 3.1s linear infinite reverse;
+    }
+    .pulse-steel {
+      fill: none;
+      stroke: #b9d7f5;
       stroke-width: 2;
       stroke-linecap: round;
-      stroke-dasharray: 10 150;
-      stroke-dashoffset: 160;
-      animation: pulse-flow 2.8s linear infinite reverse;
+      stroke-dasharray: 12 170;
+      stroke-dashoffset: 182;
+      animation: flow 2.2s linear infinite;
     }
-    .node {
-      fill: #8fb4d8;
-      animation: node-blink 2.4s ease-in-out infinite;
-    }
-    .node-amber {
+    .spark {
       fill: #f1a74a;
-      animation: node-blink 1.8s ease-in-out infinite 0.6s;
+      animation: blink 2.4s ease-in-out infinite;
     }
-    .port {
-      fill: #090d14;
-      stroke: #5f89b5;
-      stroke-width: 1.2;
+    @keyframes draw-arch {
+      0% { stroke-dashoffset: 220; opacity: 0.25; }
+      30% { stroke-dashoffset: 0; opacity: 0.9; }
+      85% { stroke-dashoffset: 0; opacity: 0.9; }
+      97% { stroke-dashoffset: -220; opacity: 0.2; }
+      100% { stroke-dashoffset: -220; opacity: 0.2; }
     }
-    @keyframes draw-outline {
-      0% { stroke-dashoffset: 420; opacity: 0.3; }
-      35% { stroke-dashoffset: 0; opacity: 1; }
-      82% { stroke-dashoffset: 0; opacity: 1; }
-      95% { stroke-dashoffset: -420; opacity: 0.2; }
-      100% { stroke-dashoffset: -420; opacity: 0.2; }
-    }
-    @keyframes draw-folds {
-      0%, 12% { stroke-dashoffset: 220; opacity: 0; }
-      48% { stroke-dashoffset: 0; opacity: 1; }
-      82% { stroke-dashoffset: 0; opacity: 1; }
-      95% { stroke-dashoffset: -220; opacity: 0; }
-      100% { stroke-dashoffset: -220; opacity: 0; }
-    }
-    @keyframes draw-stem {
-      0%, 20% { stroke-dashoffset: 140; opacity: 0; }
-      52% { stroke-dashoffset: 0; opacity: 1; }
-      82% { stroke-dashoffset: 0; opacity: 1; }
-      95% { stroke-dashoffset: -140; opacity: 0; }
-      100% { stroke-dashoffset: -140; opacity: 0; }
-    }
-    @keyframes draw-cables {
-      0%, 28% { stroke-dashoffset: 180; opacity: 0.2; }
-      62% { stroke-dashoffset: 0; opacity: 1; }
+    @keyframes draw-ring {
+      0% { stroke-dashoffset: 490; opacity: 0.3; }
+      32% { stroke-dashoffset: 0; opacity: 1; }
       85% { stroke-dashoffset: 0; opacity: 1; }
-      96% { stroke-dashoffset: -180; opacity: 0.2; }
-      100% { stroke-dashoffset: -180; opacity: 0.2; }
+      97% { stroke-dashoffset: -490; opacity: 0.2; }
+      100% { stroke-dashoffset: -490; opacity: 0.2; }
     }
-    @keyframes pulse-flow {
-      from { stroke-dashoffset: 160; }
+    @keyframes draw-figure {
+      0%, 10% { stroke-dashoffset: 520; fill-opacity: 0; }
+      48% { stroke-dashoffset: 0; fill-opacity: 0.92; }
+      85% { stroke-dashoffset: 0; fill-opacity: 0.92; }
+      97% { stroke-dashoffset: -520; fill-opacity: 0; }
+      100% { stroke-dashoffset: -520; fill-opacity: 0; }
+    }
+    @keyframes draw-detail {
+      0%, 24% { stroke-dashoffset: 180; opacity: 0; }
+      55% { stroke-dashoffset: 0; opacity: 1; }
+      85% { stroke-dashoffset: 0; opacity: 1; }
+      97% { stroke-dashoffset: -180; opacity: 0; }
+      100% { stroke-dashoffset: -180; opacity: 0; }
+    }
+    @keyframes draw-wires {
+      0%, 18% { stroke-dashoffset: 340; opacity: 0.2; }
+      56% { stroke-dashoffset: 0; opacity: 0.95; }
+      85% { stroke-dashoffset: 0; opacity: 0.95; }
+      97% { stroke-dashoffset: -340; opacity: 0.2; }
+      100% { stroke-dashoffset: -340; opacity: 0.2; }
+    }
+    @keyframes spin-ring {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes flow {
+      from { stroke-dashoffset: 204; }
       to { stroke-dashoffset: 0; }
     }
-    @keyframes node-blink {
-      0%, 100% { opacity: 0.35; r: 2; }
-      50% { opacity: 1; r: 3.1; }
+    @keyframes blink {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 1; }
     }
   </style>
 
-  <path class="bg-grid" d="M0 30H220 M0 60H220 M0 90H220 M0 120H220 M0 150H220 M40 0V170 M80 0V170 M120 0V170 M160 0V170 M200 0V170" />
+  <g clip-path="url(#frameClip)">
+    <rect x="0" y="0" width="240" height="320" fill="#090d14" />
+    <circle cx="120" cy="154" r="105" fill="url(#coreGlow)" />
 
-  <path class="cable-base" d="M76 86 L46 86 L28 104 L10 104" />
-  <path class="cable-base" d="M84 96 L52 114 L22 114 L10 124" />
-  <path class="cable-base" d="M108 112 L108 138 L78 154 L14 154" />
-  <path class="cable-base" d="M122 112 L134 134 L168 134 L208 116" />
-  <path class="cable-base" d="M144 88 L174 88 L194 70 L210 70" />
-  <path class="cable-base" d="M140 62 L176 46 L210 46" />
+    <path class="sector-lines" d="M120 154 L0 20 M120 154 L54 0 M120 154 L120 0 M120 154 L186 0 M120 154 L240 20 M120 154 L240 96 M120 154 L240 166 M120 154 L240 238 M120 154 L240 310 M120 154 L178 320 M120 154 L120 320 M120 154 L62 320 M120 154 L0 305 M120 154 L0 235 M120 154 L0 162 M120 154 L0 94" />
+    <path class="sector-accent" d="M22 44 L74 88 M218 44 L166 88 M20 264 L74 218 M220 264 L166 218 M34 126 L56 130 M184 130 L206 126 M34 186 L56 182 M184 182 L206 186" />
+    <path class="sector-lines" d="M18 18 H222 V302 H18 Z" />
 
-  <path class="cable-draw" d="M76 86 L46 86 L28 104 L10 104" />
-  <path class="cable-draw" d="M84 96 L52 114 L22 114 L10 124" />
-  <path class="cable-draw" d="M108 112 L108 138 L78 154 L14 154" />
-  <path class="cable-draw" d="M122 112 L134 134 L168 134 L208 116" />
-  <path class="cable-draw" d="M144 88 L174 88 L194 70 L210 70" />
-  <path class="cable-draw" d="M140 62 L176 46 L210 46" />
+    <circle class="ring-outer" cx="120" cy="154" r="76" />
+    <circle class="ring-inner" cx="120" cy="154" r="66" />
+    <circle class="sector-lines" cx="120" cy="154" r="88" />
 
-  <path class="pulse-steel" d="M76 86 L46 86 L28 104 L10 104" />
-  <path class="pulse-amber" d="M84 96 L52 114 L22 114 L10 124" />
-  <path class="pulse-steel" d="M108 112 L108 138 L78 154 L14 154" />
-  <path class="pulse-amber" d="M122 112 L134 134 L168 134 L208 116" />
-  <path class="pulse-steel" d="M144 88 L174 88 L194 70 L210 70" />
-  <path class="pulse-amber" d="M140 62 L176 46 L210 46" />
+    <path class="wire-steel" d="M108 98 C90 66 78 36 74 0 M132 98 C150 66 162 36 168 0 M96 134 C58 122 28 118 0 116 M144 134 C182 122 212 118 240 116" />
+    <path class="wire-red" d="M84 0 C96 62 116 108 134 146 C148 176 126 226 68 320" />
+    <path class="wire-red" d="M0 132 C48 136 86 146 112 154" />
+    <path class="wire-amber" d="M0 176 C62 182 132 174 240 128" />
+    <path class="wire-amber" d="M138 148 C156 184 176 244 218 320" />
+    <path class="wire-steel" d="M110 210 C104 252 96 286 88 320 M130 210 C138 252 150 286 164 320" />
 
-  <path class="brain-outline" d="M112 28 C92 28 74 40 68 58 C62 72 68 88 80 96 C88 101 98 101 104 98 C108 106 116 110 126 108 C138 106 150 96 154 82 C158 64 148 44 132 34 C126 30 119 28 112 28 Z" />
+    <path class="pulse-red" d="M84 0 C96 62 116 108 134 146 C148 176 126 226 68 320" />
+    <path class="pulse-amber" d="M0 176 C62 182 132 174 240 128" />
+    <path class="pulse-amber" d="M138 148 C156 184 176 244 218 320" />
+    <path class="pulse-steel" d="M108 98 C90 66 78 36 74 0" />
+    <path class="pulse-steel" d="M132 98 C150 66 162 36 168 0" />
 
-  <path class="brain-folds" d="M110 30 C112 46 108 62 112 78 M82 48 C92 52 96 62 88 70 C82 76 88 84 96 82 M134 44 C126 50 124 62 134 68 C142 73 138 86 128 88 M92 38 C100 42 102 52 96 58 M124 36 C118 42 118 50 124 54" />
-  <path class="brain-stem" d="M104 98 C106 106 108 112 108 118 M120 107 C120 112 122 116 124 120 M126 108 C138 108 148 100 146 90" />
+    <path class="figure-fill" d="M120 82 C113 82 108 87 108 95 C106 98 106 104 109 107 L107 110 C98 113 94 120 92 132 L82 168 L88 172 L96 142 L102 136 L104 162 C102 174 100 186 102 204 L106 254 L112 260 L116 254 L118 194 L122 194 L124 254 L128 260 L134 254 L138 204 C140 186 138 174 136 162 L138 136 L144 142 L152 172 L158 168 L148 132 C146 120 142 113 133 110 L131 107 C134 104 134 98 132 95 C132 87 127 82 120 82 Z" />
+    <path class="figure-detail" d="M111 94 C114 91 126 91 129 94 M110 124 L120 132 L130 124 M120 132 L120 170 M108 164 C114 168 126 168 132 164" />
 
-  <rect class="port" x="6" y="100" width="7" height="8" />
-  <rect class="port" x="6" y="120" width="7" height="8" />
-  <rect class="port" x="10" y="150" width="7" height="8" />
-  <rect class="port" x="205" y="112" width="7" height="8" />
-  <rect class="port" x="207" y="66" width="7" height="8" />
-  <rect class="port" x="207" y="42" width="7" height="8" />
-
-  <circle class="node" cx="76" cy="86" r="2.5" />
-  <circle class="node-amber" cx="84" cy="96" r="2.5" />
-  <circle class="node" cx="108" cy="112" r="2.5" />
-  <circle class="node-amber" cx="122" cy="112" r="2.5" />
-  <circle class="node" cx="144" cy="88" r="2.5" />
-  <circle class="node-amber" cx="140" cy="62" r="2.5" />
-  <circle class="node" cx="112" cy="58" r="2.5" />
+    <circle class="spark" cx="120" cy="108" r="2" />
+    <circle class="spark" cx="104" cy="134" r="1.8" />
+    <circle class="spark" cx="136" cy="134" r="1.8" />
+    <circle class="spark" cx="164" cy="72" r="1.6" />
+    <circle class="spark" cx="64" cy="212" r="1.6" />
+  </g>
 </svg>
