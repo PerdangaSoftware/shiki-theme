@@ -385,14 +385,14 @@ body.p-profiles-show .profile-head .c-info::after {
 @media screen and (max-width: 2250px) {
   body.p-profiles-show .profile-head .c-info::after {
     top: auto;
-    right: 202px;
+    right: 204px;
     bottom: 15px;
-    width: 135px;
-    height: 180px;
+    width: 116px;
+    height: 155px;
   }
 }
 
-@media screen and (max-width: 1440px) {
+@media screen and (max-width: 1750px) {
   body.p-profiles-show .profile-head .c-info::after {
     display: none;
   }
@@ -1519,24 +1519,56 @@ body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important
 }
 
 @media screen and (max-width: 2250px) {
-  
-  body.p-profiles-show .c-brief::before {
-    left: auto !important;
-    right: 20px !important;
-    top: calc(50% - 395px) !important;
-  }
-  body.p-profiles-show .profile-content::before {
-    left: auto !important;
-    right: 20px !important;
-    top: calc(50% - 170px) !important;
-  }
+  body.p-profiles-show .profile-head::after,
+  body.p-profiles-show .c-brief::after,
+  body.p-profiles-show .c-brief::before,
+  body.p-profiles-show .l-page::before,
+  body.p-profiles-show .l-page::after,
+  body.p-profiles-show .profile-content::before,
+  body.p-profiles-show .l-footer::before,
+  body.p-profiles-show .l-footer::after,
   body.p-profiles-show .profile-content::after {
-    left: auto !important;
-    right: 20px !important;
-    top: calc(50% + 55px) !important;
+    width: 132px !important;
+    height: 186px !important;
   }
 
-  
+  body.p-profiles-show .profile-head::after,
+  body.p-profiles-show .l-page::before,
+  body.p-profiles-show .l-footer::before {
+    left: 16px !important;
+  }
+
+  body.p-profiles-show .c-brief::after,
+  body.p-profiles-show .l-page::after,
+  body.p-profiles-show .l-footer::after {
+    left: 164px !important;
+  }
+
+  body.p-profiles-show .profile-head::after,
+  body.p-profiles-show .c-brief::after,
+  body.p-profiles-show .c-brief::before {
+    top: calc(50% - 340px) !important;
+  }
+
+  body.p-profiles-show .l-page::before,
+  body.p-profiles-show .l-page::after,
+  body.p-profiles-show .profile-content::before {
+    top: calc(50% - 138px) !important;
+  }
+
+  body.p-profiles-show .l-footer::before,
+  body.p-profiles-show .l-footer::after,
+  body.p-profiles-show .profile-content::after {
+    top: calc(50% + 64px) !important;
+  }
+
+  body.p-profiles-show .c-brief::before,
+  body.p-profiles-show .profile-content::before,
+  body.p-profiles-show .profile-content::after {
+    left: auto !important;
+    right: 16px !important;
+  }
+
   body.p-profiles-show::before {
     right: 15px !important;
     bottom: 15px !important;
