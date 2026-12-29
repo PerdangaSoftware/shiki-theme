@@ -371,7 +371,7 @@ body.p-profiles-show .profile-head .c-info::after {
   z-index: 99995;
   pointer-events: none;
   background-color: rgba(9, 13, 20, 0.90);
-  background-image: url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/cyberbrain.svg");
+  background-image: url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/gits-portal.svg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
