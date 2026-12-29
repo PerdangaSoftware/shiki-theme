@@ -1,4 +1,4 @@
-﻿@import url("https://shiki-theme.web.app/import/main.css");
+@import url("https://shiki-theme.web.app/import/main.css");
 @import url("https://shiki-theme.web.app/import/profile-cover.css");
 @import url("https://shiki-theme.web.app/import/immersive-cover.css");
 @import url("https://shiki-theme.web.app/import/font-roboto.css");
@@ -42,6 +42,7 @@
   --font-ui: "IBM_VGA8", "PxPlus IBM VGA8", monospace;
   --font-body: "Roboto", Arial, sans-serif;
 
+  
   --color-text-primary: var(--text);
   --color-text-secondary: #9caec2;
   --color-text-hint: var(--text-dim);
@@ -86,6 +87,7 @@
   --color-completed: var(--amber);
   --color-dropped: var(--red);
 
+  
   --tv-channel-1: url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/tv-channel-1.gif");
   --tv-channel-2: url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/tv-channel-2.gif");
   --tv-channel-3: url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/tv-channel-3.gif");
@@ -129,6 +131,16 @@ body {
   z-index: 2;
   background: transparent !important;
   color: var(--text);
+  animation: page-in 540ms var(--ease-ui) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .l-top_menu,
@@ -138,6 +150,8 @@ body {
 
 img {
   image-rendering: auto;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 ::selection {
@@ -342,7 +356,7 @@ p,
 }
 
 .l-content {
-  max-width: 1240px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 22px;
 }
@@ -356,17 +370,10 @@ p,
 .p-profiles .profile-head::before {
   background-image:
     linear-gradient(
-      90deg,
-      rgba(9,13,20,0.98) 0%,
-      transparent 10%,
-      transparent 90%,
-      rgba(9,13,20,0.98) 100%
-    ),
-    linear-gradient(
       180deg,
       rgba(5,7,10,0.06) 0%,
       rgba(9,13,20,0.26) 30%,
-      rgba(9,13,20,0.82) 74%,
+      rgba(9,13,20,0.80) 74%,
       rgba(9,13,20,0.98) 100%
     ),
     radial-gradient(ellipse at 50% 0%, rgba(95,137,181,0.10), transparent 55%),
@@ -378,8 +385,8 @@ p,
       transparent 4px
     ),
     url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/cover-wallhaven.jpg") !important;
-  background-size: cover, cover, cover, 100% 100%, cover !important;
-  background-position: center, center, center, center, center !important;
+  background-size: cover, cover, 100% 100%, cover !important;
+  background-position: center, center, center, center !important;
   content: "" !important;
   display: block !important;
   filter: saturate(1.02) contrast(1.05) brightness(0.84);
@@ -517,12 +524,12 @@ p,
   width: 120px;
   height: 120px;
   border-radius: 0 !important;
-  border: 2px solid var(--night-0) !important;
-  outline: 1px solid var(--steel-dark) !important;
+  border: 2px solid var(--black) !important;
+  outline: 1px solid var(--line-bright) !important;
   box-shadow:
     5px 5px 0 var(--black),
-    0 0 0 3px rgba(9,13,20,0.65),
-    0 0 18px rgba(95,137,181,0.14) !important;
+    0 0 0 3px rgba(95,137,181,0.07),
+    0 0 18px rgba(95,137,181,0.10) !important;
   transition:
     transform var(--duration) var(--ease-snap),
     outline-color var(--duration) var(--ease-ui),
@@ -534,8 +541,8 @@ p,
   outline-color: var(--steel) !important;
   box-shadow:
     7px 7px 0 var(--black),
-    0 0 0 3px rgba(95,137,181,0.18),
-    0 0 26px rgba(95,137,181,0.24) !important;
+    0 0 0 3px rgba(95,137,181,0.12),
+    0 0 26px rgba(95,137,181,0.22) !important;
 }
 
 .headline,
@@ -592,40 +599,51 @@ p,
 .b-catalog_entry {
   position: relative;
   border-radius: 0 !important;
-  content-visibility: auto;
-  contain: layout style;
+  transform: translateZ(0);
+  will-change: transform;
   transition:
     transform var(--duration) var(--ease-snap),
     filter var(--duration) var(--ease-ui),
     box-shadow var(--duration) var(--ease-ui);
 }
 
+.b-catalog_entry::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid transparent;
+  transition: border-color var(--duration) var(--ease-ui);
+}
+
 .b-catalog_entry:hover {
   transform: translateY(-4px);
   z-index: 10;
-  will-change: transform;
-  filter: brightness(1.04);
+  filter: brightness(1.03);
+}
+
+.b-catalog_entry:hover::after {
+  border-color: rgba(143,180,216,0.30);
 }
 
 .b-catalog_entry .cover .image-decor {
-  border: 1px solid var(--line) !important;
-  outline: none !important;
+  border: none !important;
+  outline: 1px solid var(--line) !important;
   box-shadow:
     4px 4px 0 var(--black),
-    0 8px 18px rgba(0,0,0,0.18) !important;
+    0 8px 18px rgba(0,0,0,0.16) !important;
   border-radius: 0 !important;
   overflow: hidden !important;
   transition:
-    border-color var(--duration) var(--ease-ui),
+    outline-color var(--duration) var(--ease-ui),
     box-shadow var(--duration) var(--ease-ui);
 }
 
 .b-catalog_entry:hover .cover .image-decor {
-  border-color: var(--steel-bright) !important;
+  outline-color: var(--steel) !important;
   box-shadow:
     6px 6px 0 var(--black),
-    0 0 0 1px rgba(143, 180, 216, 0.25),
-    0 0 22px rgba(95, 137, 181, 0.28) !important;
+    0 0 26px rgba(95,137,181,0.20) !important;
 }
 
 .b-catalog_entry .cover .image-decor .image-cutter {
@@ -747,7 +765,7 @@ textarea:focus {
 }
 
 .b-stats_bar .bar .first {
-  background: var(--line-bright);
+  background: var(--line);
 }
 
 .b-stats_bar .bar .second {
@@ -758,13 +776,6 @@ textarea:focus {
 .b-stats_bar .bar .third {
   background: var(--steel-bright) !important;
   color: var(--black);
-}
-
-.b-stats_bar .stat_names {
-  margin-top: 8px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
 }
 
 .p-user_rates-index .list-lines tr td .ongoing {
@@ -896,51 +907,18 @@ textarea:focus {
   border-radius: 0 !important;
 }
 
-.tooltip,
-.tipsy {
-  background: transparent !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-}
-
 .tooltip-inner,
 .b-catalog_entry-tooltip,
 .tipsy-inner {
-  background-color: var(--night-2) !important;
-  background-image:
-    linear-gradient(90deg, var(--steel-bright) 8px, transparent 8px),
-    linear-gradient(180deg, var(--steel-bright) 8px, transparent 8px),
-    linear-gradient(270deg, var(--steel-bright) 8px, transparent 8px),
-    linear-gradient(180deg, var(--steel-bright) 8px, transparent 8px),
-    linear-gradient(90deg, var(--steel-bright) 8px, transparent 8px),
-    linear-gradient(0deg, var(--steel-bright) 8px, transparent 8px),
-    linear-gradient(270deg, var(--steel-bright) 8px, transparent 8px),
-    linear-gradient(0deg, var(--steel-bright) 8px, transparent 8px),
-    linear-gradient(180deg, rgba(95,137,181,0.08), transparent 36%) !important;
-  background-position:
-    top left, top left,
-    top right, top right,
-    bottom left, bottom left,
-    bottom right, bottom right,
-    0 0 !important;
-  background-size:
-    10px 2px, 2px 10px,
-    10px 2px, 2px 10px,
-    10px 2px, 2px 10px,
-    10px 2px, 2px 10px,
-    100% 100% !important;
-  background-repeat: no-repeat !important;
-  color: var(--text) !important;
-  border: 1px solid var(--steel) !important;
-  outline: 1px solid var(--black) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%),
+    var(--night-2) !important;
+  color: var(--steel-bright) !important;
+  border: 1px solid var(--steel-dark) !important;
+  outline: none !important;
   border-radius: 0 !important;
-  box-shadow:
-    6px 6px 0 var(--black),
-    0 12px 30px rgba(0,0,0,0.55),
-    0 0 20px rgba(95,137,181,0.16) !important;
-  padding: 12px 14px !important;
+  box-shadow: 5px 5px 0 var(--black), var(--shadow-soft) !important;
+  padding: 10px 12px !important;
   font-family: var(--font-ui) !important;
   font-size: 11px !important;
   letter-spacing: 0.5px;
@@ -948,9 +926,7 @@ textarea:focus {
 
 .b-catalog_entry-tooltip .inner,
 .b-catalog_entry-tooltip .inner-inner,
-.tooltip-inner .inner,
-.tooltip-inner .b-tooltip,
-.tooltip-inner .tooltip-details {
+.tooltip-inner .inner {
   background: transparent !important;
   border: none !important;
   outline: none !important;
@@ -966,12 +942,12 @@ textarea:focus {
   display: none !important;
 }
 
-.b-catalog_entry-tooltip img,
-.tooltip-inner img {
-  border: 1px solid var(--line-bright) !important;
+.b-catalog_entry-tooltip img {
+  border: none !important;
   outline: none !important;
   border-radius: 0 !important;
-  box-shadow: 3px 3px 0 var(--black) !important;
+  box-shadow: 2px 2px 0 var(--black) !important;
+  margin-bottom: 5px;
 }
 
 .b-catalog_entry-tooltip .image-decor,
@@ -1083,70 +1059,66 @@ html::after {
 
 @keyframes tv-channels {
   0%, 12.99% {
-    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-1);
-    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 0, center;
+    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-1);
+    background-position: right 10px bottom 7px, center, 0 0, center;
   }
   14.28%, 27.27% {
-    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-2);
-    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 33%, center;
+    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-2);
+    background-position: right 10px bottom 7px, center, 0 33%, center;
   }
   28.57%, 41.56% {
-    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-3);
-    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 66%, center;
+    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-3);
+    background-position: right 10px bottom 7px, center, 0 66%, center;
   }
   42.85%, 55.84% {
-    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-4);
-    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 20%, center;
+    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-4);
+    background-position: right 10px bottom 7px, center, 0 20%, center;
   }
   57.14%, 70.13% {
-    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-5);
-    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 80%, center;
+    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-5);
+    background-position: right 10px bottom 7px, center, 0 80%, center;
   }
   71.42%, 84.41% {
-    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-6);
-    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 50%, center;
+    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-6);
+    background-position: right 10px bottom 7px, center, 0 50%, center;
   }
   85.71%, 100% {
-    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-7);
-    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 90%, center;
+    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-7);
+    background-position: right 10px bottom 7px, center, 0 90%, center;
   }
 }
 
 @keyframes tv-flicker {
   0%, 100% {
-    filter: saturate(0.84) contrast(1.12) brightness(0.92);
+    filter: saturate(0.82) contrast(1.10) brightness(0.90);
     opacity: 1;
   }
   47% {
-    filter: saturate(0.82) contrast(1.14) brightness(0.95);
+    filter: saturate(0.80) contrast(1.12) brightness(0.94);
     opacity: 0.985;
   }
   49% {
-    filter: saturate(0.86) contrast(1.08) brightness(0.88);
+    filter: saturate(0.84) contrast(1.08) brightness(0.88);
     opacity: 0.96;
   }
   52% {
-    filter: saturate(0.83) contrast(1.12) brightness(0.92);
+    filter: saturate(0.81) contrast(1.11) brightness(0.92);
     opacity: 1;
   }
 }
 
 body.p-profiles-show::before {
-  --tv-led: radial-gradient(circle, #72b89a 0 1px, rgba(114,184,154,0.85) 2px, transparent 5px);
-  --tv-led-amber: radial-gradient(circle, #f1a74a 0 1px, rgba(241,167,74,0.55) 2px, transparent 4px);
-  --tv-grille: repeating-linear-gradient(90deg, rgba(5,7,10,0.75) 0 2px, rgba(255,255,255,0.06) 2px 4px);
-  --tv-glare: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.025) 20%, transparent 46%);
-  --tv-vignette: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.82) 100%);
-  --tv-scan: repeating-linear-gradient(0deg, rgba(0,0,0,0.26) 0 1px, transparent 1px 3px);
+  --tv-led: radial-gradient(circle, #72b89a 0 1px, rgba(114,184,154,0.82) 2px, transparent 5px);
+  --tv-vignette: radial-gradient(ellipse at center, transparent 54%, rgba(0,0,0,0.76) 100%);
+  --tv-scan: repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0 1px, transparent 1px 3px);
 
   content: "" !important;
-  box-sizing: border-box !important;
   position: fixed !important;
   z-index: 99996 !important;
   right: 22px !important;
   bottom: 20px !important;
-  width: 208px !important;
-  height: 168px !important;
+  width: 188px !important;
+  height: 132px !important;
   display: block !important;
   pointer-events: none !important;
   will-change: filter, opacity;
@@ -1155,20 +1127,20 @@ body.p-profiles-show::before {
   padding: 8px 8px 24px 8px !important;
   border: 2px solid #040608 !important;
   border-radius: 6px !important;
-  background-color: #141c27 !important;
+  background-color: #111822 !important;
 
-  background-origin: padding-box, padding-box, padding-box, content-box, content-box, content-box, content-box !important;
-  background-clip: padding-box, padding-box, padding-box, content-box, content-box, content-box, content-box !important;
-  background-size: 8px 8px, 6px 6px, 34px 7px, 100% 100%, 100% 100%, 100% 100%, cover !important;
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat !important;
+  background-origin: padding-box, content-box, content-box, content-box !important;
+  background-clip: padding-box, content-box, content-box, content-box !important;
+  background-size: 8px 8px, 100% 100%, 100% 100%, cover !important;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat !important;
   image-rendering: auto !important;
 
-  filter: saturate(0.84) contrast(1.12) brightness(0.92) !important;
+  filter: saturate(0.82) contrast(1.10) brightness(0.90) !important;
   box-shadow:
-    inset 1px 1px 2px rgba(255,255,255,0.16),
-    inset -2px -2px 7px rgba(0,0,0,0.78),
+    inset 1px 1px 2px rgba(255,255,255,0.13),
+    inset -2px -2px 7px rgba(0,0,0,0.72),
     8px 8px 0 var(--black),
-    0 12px 28px rgba(0,0,0,0.34) !important;
+    0 10px 26px rgba(0,0,0,0.24) !important;
 
   animation:
     tv-channels 35s infinite step-end,
@@ -1178,30 +1150,29 @@ body.p-profiles-show::before {
 body.p-profiles-show::after {
   content: " ";
   position: fixed !important;
-  z-index: 99998 !important;
+  z-index: 99998 !important; 
   display: block !important;
   top: auto !important;
   right: auto !important;
   margin: 0 !important;
   transform: none !important;
-  left: 22px !important;
-  bottom: 20px !important;
-  width: 190px !important;
-  padding: 8px 12px 10px !important;
+  left: 20px !important;
+  bottom: 30px !important;
+  width: 180px !important;
+  padding-bottom: 6px !important;
   color: var(--steel) !important;
   font-family: 'IBM_VGA8', monospace !important;
   font-size: 11px !important;
   letter-spacing: 1px !important;
   text-shadow: 0 0 5px var(--steel-glow) !important;
-  background-color: rgba(13, 19, 29, 0.88) !important;
-  border: 1px solid var(--line) !important;
-  box-shadow: 4px 4px 0 var(--black) !important;
+  border-bottom: 2px solid var(--line) !important;
+  box-shadow: 0 4px 0 -2px var(--black) !important;
   pointer-events: none !important;
-
+  
   background-image: linear-gradient(90deg, var(--steel) 0%, var(--steel-bright) 100%) !important;
   background-repeat: no-repeat !important;
   background-position: bottom left !important;
-
+  
   animation: gits-loader 7s infinite linear !important;
 }
 
@@ -1250,15 +1221,15 @@ body.p-profiles-show .profile-content::after {
 }
 
 @keyframes sys-float-smooth {
-  0% {
-    transform: translateY(0);
-    box-shadow: 4px 4px 0 var(--black);
+  0% { 
+    transform: translateY(0); 
+    box-shadow: 4px 4px 0 var(--black); 
     filter: brightness(0.85) saturate(0.8);
     border-color: var(--line);
   }
-  100% {
-    transform: translateY(-12px);
-    box-shadow: 8px 8px 0 var(--black), 0 0 20px var(--steel-glow);
+  100% { 
+    transform: translateY(-12px); 
+    box-shadow: 8px 8px 0 var(--black), 0 0 20px var(--steel-glow); 
     filter: brightness(1.1) saturate(1.1);
     border-color: var(--steel);
   }
@@ -1290,6 +1261,7 @@ body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important
 }
 
 @media screen and (max-width: 2250px) {
+  
   body.p-profiles-show .c-brief::before {
     left: auto !important;
     right: 20px !important;
@@ -1306,11 +1278,12 @@ body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important
     top: calc(50% + 55px) !important;
   }
 
+  
   body.p-profiles-show::before {
     right: 15px !important;
     bottom: 15px !important;
-    width: 180px !important;
-    height: 148px !important;
+    width: 160px !important;
+    height: 112px !important;
   }
 }
 
@@ -1358,8 +1331,8 @@ body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important
   body.p-profiles-show::before {
     right: 10px !important;
     bottom: 10px !important;
-    width: 130px !important;
-    height: 103px !important;
+    width: 118px !important;
+    height: 83px !important;
     padding: 4px 4px 12px 4px !important;
   }
 
@@ -1415,14 +1388,10 @@ html:has(> body.p-profiles-show)::before {
   z-index: 99997;
   pointer-events: none;
   font-family: var(--font-ui);
-  font-size: 9px;
-  line-height: 1;
-  letter-spacing: 1.5px;
-  padding: 2px 4px;
+  font-size: 11px;
+  letter-spacing: 2px;
   color: var(--red);
-  background: rgba(5, 7, 10, 0.55);
-  border: 1px solid rgba(216, 102, 109, 0.35);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 8px rgba(216, 102, 109, 0.65);
+  text-shadow: 0 0 8px rgba(216, 102, 109, 0.55);
   transform: translate(100%, 100%);
   animation: rec-blink 1.6s steps(1, end) infinite;
 }
@@ -1449,8 +1418,6 @@ html:has(> body.p-profiles-show)::before {
   html:has(> body.p-profiles-show)::before {
     right: 128px;
     bottom: 102px;
-    font-size: 8px;
-    padding: 1px 3px;
   }
 }
 
