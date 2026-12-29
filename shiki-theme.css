@@ -1361,7 +1361,9 @@ body.p-profiles-show::before {
 }
 
 body.p-profiles-show::after {
-  content: " ";
+  content: "NET_DIVE // LAYER_01\A T+000001 YR  [1995]";
+  white-space: pre !important;
+  line-height: 1.55 !important;
   position: fixed !important;
   z-index: 99998 !important; 
   display: block !important;
@@ -1370,36 +1372,42 @@ body.p-profiles-show::after {
   margin: 0 !important;
   transform: none !important;
   left: 20px !important;
-  bottom: 30px !important;
-  width: 215px !important;
-  padding-bottom: 6px !important;
-  color: var(--steel) !important;
+  bottom: 20px !important;
+  width: 228px !important;
+  padding: 7px 10px 9px 10px !important;
+  color: var(--steel-bright) !important;
   font-family: 'IBM_VGA8', monospace !important;
-  font-size: 11px !important;
+  font-size: 10px !important;
   letter-spacing: 1px !important;
-  text-shadow: 0 0 5px var(--steel-glow) !important;
+  text-shadow: 0 0 6px var(--steel-glow) !important;
+  background-color: rgba(9, 13, 20, 0.86) !important;
+  border-left: 2px solid var(--steel) !important;
   border-bottom: 2px solid var(--line) !important;
-  box-shadow: 0 4px 0 -2px var(--black) !important;
+  box-shadow: 4px 4px 0 var(--black) !important;
   pointer-events: none !important;
   
-  background-image: linear-gradient(90deg, var(--steel) 0%, var(--steel-bright) 100%) !important;
-  background-repeat: no-repeat !important;
-  background-position: bottom left !important;
+  background-image:
+    linear-gradient(90deg, var(--steel) 0%, var(--steel-bright) 100%),
+    repeating-linear-gradient(0deg, rgba(143, 180, 216, 0.04) 0 1px, transparent 1px 3px) !important;
+  background-repeat: no-repeat, repeat !important;
+  background-position: bottom left, 0 0 !important;
   
-  animation: gits-loader 14s infinite linear !important;
+  animation: gits-loader 20s infinite linear !important;
 }
 
 @keyframes gits-loader {
-  0%   { content: "MIND_REWIND // INIT"; background-size: 0% 2px; filter: none; }
-  14%  { content: "MEM.SEEK // 2017"; background-size: 18% 2px; }
-  28%  { content: "GHOST_SCAN // 2019"; background-size: 36% 2px; }
-  42%  { content: "MEMORY_DRIFT // 2022"; background-size: 56% 2px; }
-  56%  { content: "REWIND // 2024"; background-size: 74% 2px; }
-  70%  { content: "SYNC_ERA // 2026"; background-size: 92% 2px; }
-  80%  { content: "GHOST // LOCKED"; background-size: 100% 2px; filter: brightness(1.8) drop-shadow(0 0 8px var(--steel)); opacity: 1; }
-  90%  { content: "GHOST // LOCKED"; background-size: 100% 2px; opacity: 1; }
-  95%  { content: "GHOST // LOCKED"; background-size: 100% 2px; opacity: 0; }
-  100% { content: "MIND_REWIND // INIT"; background-size: 0% 2px; opacity: 0; }
+  0%   { content: "NET_DIVE // LAYER_01\A T+000001 YR  [1995]"; background-size: 4% 2px, 100% 100%; filter: none; opacity: 1; }
+  12%  { content: "SYNAPSE // LAYER_02\A T+000034 YR  [2029]"; background-size: 16% 2px, 100% 100%; }
+  24%  { content: "MEM_SPOOL // LAYER_03\A T+000180 YR  [DRIFT]"; background-size: 30% 2px, 100% 100%; }
+  36%  { content: "DATA_REWIND // LAYER_04\A T+000840 YR  [CENTURY]"; background-size: 46% 2px, 100% 100%; }
+  48%  { content: "DEEP_NET // LAYER_05\A T+003400 YR  [MILLENNIA]"; background-size: 62% 2px, 100% 100%; }
+  60%  { content: "ARCHIVE // LAYER_06\A T+014200 YR  [MILLENNIA]"; background-size: 76% 2px, 100% 100%; }
+  72%  { content: "TIME_DECAY // LAYER_08\A T+098400 YR  [EON_LOOP]"; background-size: 90% 2px, 100% 100%; }
+  82%  { content: "EON_STREAM // LAYER_09\A T+999999 YR  [OVERFLOW]"; background-size: 100% 2px, 100% 100%; filter: brightness(1.35); }
+  88%  { content: "GHOST_IN_NET // ∞\A TIME_LOST // SYNC_100%"; background-size: 100% 2px, 100% 100%; filter: brightness(1.75) drop-shadow(0 0 8px var(--steel)); opacity: 1; }
+  95%  { content: "GHOST_IN_NET // ∞\A TIME_LOST // SYNC_100%"; background-size: 100% 2px, 100% 100%; opacity: 1; }
+  98%  { content: "GHOST_IN_NET // ∞\A TIME_LOST // SYNC_100%"; background-size: 100% 2px, 100% 100%; opacity: 0.15; }
+  100% { content: "NET_DIVE // LAYER_01\A T+000001 YR  [1995]"; background-size: 4% 2px, 100% 100%; opacity: 1; }
 }
 
 @media screen and (max-width: 1200px) {
