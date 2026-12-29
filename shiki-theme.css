@@ -3,23 +3,6 @@
 @import url("https://shiki-theme.web.app/import/immersive-cover.css");
 @import url("https://shiki-theme.web.app/import/font-roboto.css");
 
-/* =================================================================
-   SHIKIMORI — GHOST IN THE SHELL // RETRO ANIME BROADCAST EDITION
-   Architecture:
-   - Unified design tokens and layering system
-   - Original retro terminal HUD boot sequence
-   - Solid rate & status indicators
-   - Cinematic profile signature with clickable project links
-   - CRT TV display & poster grid optimized for 16:9 viewports
-   - Polish pass: soft grid backdrop, page fade-in, glow hovers,
-     gradient signature accent, calmer CRT overlay, poster-safe hovers
-   - Terminal caret blink after nickname as minimal retro accent
-   ================================================================= */
-
-
-/* =================================================================
-   01. DESIGN TOKENS
-   ================================================================= */
 :root {
   --black: #05070a;
   --night-0: #090d14;
@@ -59,7 +42,6 @@
   --font-ui: "IBM_VGA8", "PxPlus IBM VGA8", monospace;
   --font-body: "Roboto", Arial, sans-serif;
 
-  /* Shikimori color bridge */
   --color-text-primary: var(--text);
   --color-text-secondary: #9caec2;
   --color-text-hint: var(--text-dim);
@@ -104,20 +86,15 @@
   --color-completed: var(--amber);
   --color-dropped: var(--red);
 
-  /* TV channels: Edit channel URLs here */
-  --tv-channel-1: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-1.gif");
-  --tv-channel-2: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-2.gif");
-  --tv-channel-3: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-3.gif");
-  --tv-channel-4: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-4.gif");
-  --tv-channel-5: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-5.gif");
-  --tv-channel-6: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-6.gif");
-  --tv-channel-7: url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/tv-channel-7.gif");
+  --tv-channel-1: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-1.gif");
+  --tv-channel-2: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-2.gif");
+  --tv-channel-3: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-3.gif");
+  --tv-channel-4: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-4.gif");
+  --tv-channel-5: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-5.gif");
+  --tv-channel-6: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-6.gif");
+  --tv-channel-7: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-7.gif");
 }
 
-
-/* =================================================================
-   02. PIXEL FONT
-   ================================================================= */
 @font-face {
   font-family: "IBM_VGA8";
   src:
@@ -126,10 +103,6 @@
   font-display: swap;
 }
 
-
-/* =================================================================
-   03. BASE / LAYERS
-   ================================================================= */
 html {
   background: var(--night-0) !important;
   scroll-behavior: smooth;
@@ -156,16 +129,6 @@ body {
   z-index: 2;
   background: transparent !important;
   color: var(--text);
-  animation: page-in 540ms var(--ease-ui) both;
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 .l-top_menu,
@@ -175,8 +138,6 @@ body {
 
 img {
   image-rendering: auto;
-  backface-visibility: hidden;
-  transform: translateZ(0);
 }
 
 ::selection {
@@ -190,10 +151,6 @@ img {
   outline-offset: 3px;
 }
 
-
-/* =================================================================
-   04. TYPOGRAPHY
-   ================================================================= */
 h1, h2, h3, h4,
 header.head h1,
 header.head h2,
@@ -220,10 +177,6 @@ p,
   color: var(--text-muted) !important;
 }
 
-
-/* =================================================================
-   05. LINKS
-   ================================================================= */
 .l-page a,
 .b-link,
 .b-js-link {
@@ -243,10 +196,6 @@ p,
   text-shadow: 0 0 10px rgba(143,180,216,0.34) !important;
 }
 
-
-/* =================================================================
-   06. TOP NAVIGATION MENU
-   ================================================================= */
 .l-top_menu,
 .to-top-fix {
   background:
@@ -260,6 +209,10 @@ p,
   font-family: var(--font-ui);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+.l-top_menu {
+  padding-inline: max(16px, calc((100vw - 1440px) / 2)) !important;
 }
 
 .l-top_menu a,
@@ -328,10 +281,6 @@ p,
   color: var(--steel-bright) !important;
 }
 
-
-/* =================================================================
-   07. SUBMENU / FLOATING MENUS
-   ================================================================= */
 .l-top_menu .submenu,
 .b-options-floated {
   background:
@@ -361,10 +310,6 @@ p,
   padding-left: 3px;
 }
 
-
-/* =================================================================
-   08. SEARCH INPUT
-   ================================================================= */
 .b-main_search .input input {
   background:
     linear-gradient(90deg, rgba(95,137,181,0.045), transparent 45%),
@@ -392,10 +337,6 @@ p,
     0 0 18px rgba(95,137,181,0.12) !important;
 }
 
-
-/* =================================================================
-   09. PAGE LAYOUT
-   ================================================================= */
 .p-profiles .c-page-content,
 .p-users .c-page-content {
   background: transparent !important;
@@ -405,15 +346,11 @@ p,
 }
 
 .l-content {
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 22px;
 }
 
-
-/* =================================================================
-   10. PROFILE COVER & CLICKABLE PROJECT LINKS
-   ================================================================= */
 .p-profiles .profile-head {
   position: relative;
   isolation: isolate;
@@ -423,11 +360,18 @@ p,
 .p-profiles .profile-head::before {
   background-image:
     linear-gradient(
+      90deg,
+      var(--night-0) 0%,
+      transparent 10%,
+      transparent 90%,
+      var(--night-0) 100%
+    ),
+    linear-gradient(
       180deg,
       rgba(5,7,10,0.06) 0%,
       rgba(9,13,20,0.26) 30%,
-      rgba(9,13,20,0.80) 74%,
-      rgba(9,13,20,0.98) 100%
+      rgba(9,13,20,0.82) 74%,
+      var(--night-0) 100%
     ),
     radial-gradient(ellipse at 50% 0%, rgba(95,137,181,0.10), transparent 55%),
     repeating-linear-gradient(
@@ -437,9 +381,9 @@ p,
       transparent 1px,
       transparent 4px
     ),
-    url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/cover-wallhaven.jpg") !important;
-  background-size: cover, cover, 100% 100%, cover !important;
-  background-position: center, center, center, center !important;
+    url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/cover-wallhaven.jpg") !important;
+  background-size: cover, cover, cover, 100% 100%, cover !important;
+  background-position: center, center, center, center, center !important;
   content: "" !important;
   display: block !important;
   filter: saturate(1.02) contrast(1.05) brightness(0.84);
@@ -449,7 +393,6 @@ p,
   position: relative;
 }
 
-/* PROFILE SIGNATURE — CINEMATIC STYLE */
 .p-profiles .profile-head .c-brief header::after {
   content: "PERDANGA FOREVER!" !important;
   display: block !important;
@@ -475,7 +418,6 @@ p,
     0 0 16px rgba(5,7,10,0.9) !important;
 }
 
-/* TERMINAL CARET — MINIMAL RETRO ACCENT */
 .p-profiles .profile-head .c-brief header h1::after {
   content: "\25AE";
   display: inline-block;
@@ -491,7 +433,6 @@ p,
   56%, 100% { opacity: 0; }
 }
 
-/* CLICKABLE RETRO LINKS FROM "ABOUT ME" (BB-CODE BLOCK) */
 .profile-projects {
   display: flex !important;
   flex-direction: column !important;
@@ -527,10 +468,6 @@ p,
   transform: translateX(4px) !important;
 }
 
-
-/* =================================================================
-   11. MAIN PANELS
-   ================================================================= */
 .b-block,
 .p-profiles-show .profile-content {
   position: relative;
@@ -579,21 +516,17 @@ p,
     0 0 26px rgba(95,137,181,0.07) !important;
 }
 
-
-/* =================================================================
-   12. USER AVATAR
-   ================================================================= */
 .p-profiles .profile-head .c-user-info .avatar {
   position: relative;
   width: 120px;
   height: 120px;
   border-radius: 0 !important;
-  border: 2px solid var(--black) !important;
-  outline: 1px solid var(--line-bright) !important;
+  border: 2px solid var(--night-0) !important;
+  outline: 1px solid var(--steel-dark) !important;
   box-shadow:
     5px 5px 0 var(--black),
-    0 0 0 3px rgba(95,137,181,0.07),
-    0 0 18px rgba(95,137,181,0.10) !important;
+    0 0 0 3px rgba(9,13,20,0.65),
+    0 0 18px rgba(95,137,181,0.14) !important;
   transition:
     transform var(--duration) var(--ease-snap),
     outline-color var(--duration) var(--ease-ui),
@@ -605,14 +538,10 @@ p,
   outline-color: var(--steel) !important;
   box-shadow:
     7px 7px 0 var(--black),
-    0 0 0 3px rgba(95,137,181,0.12),
-    0 0 26px rgba(95,137,181,0.22) !important;
+    0 0 0 3px rgba(95,137,181,0.18),
+    0 0 26px rgba(95,137,181,0.24) !important;
 }
 
-
-/* =================================================================
-   13. OLD ANIME / HUD HEADLINES
-   ================================================================= */
 .headline,
 .midheadline,
 .subheadline {
@@ -653,7 +582,6 @@ p,
   }
 }
 
-/* Contextual postfixes (right-aligned) */
 .subheadline:has(a[href*="/history"])::after { content: "// GHOST_LOG" !important; color: var(--steel) !important; }
 .subheadline:has(a[href*="/friends"])::after { content: "// NET_ROSTER" !important; color: var(--steel) !important; }
 .subheadline:has(a[href*="/clubs"])::after { content: "// AFFILIATIONS" !important; color: var(--steel) !important; }
@@ -665,58 +593,43 @@ p,
 .subheadline:has(+ .b-graph)::after { content: "// STAND_ALONE_COMPLEX" !important; color: var(--steel) !important; }
 .b-comments > .headline::after { content: "// COMMS_CHANNEL" !important; color: var(--steel) !important; }
 
-
-/* =================================================================
-   14. CATALOG ENTRIES
-   ================================================================= */
 .b-catalog_entry {
   position: relative;
   border-radius: 0 !important;
-  transform: translateZ(0);
-  will-change: transform;
+  content-visibility: auto;
+  contain: layout style;
   transition:
     transform var(--duration) var(--ease-snap),
     filter var(--duration) var(--ease-ui),
     box-shadow var(--duration) var(--ease-ui);
 }
 
-.b-catalog_entry::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border: 1px solid transparent;
-  transition: border-color var(--duration) var(--ease-ui);
-}
-
 .b-catalog_entry:hover {
   transform: translateY(-4px);
   z-index: 10;
-  filter: brightness(1.03);
-}
-
-.b-catalog_entry:hover::after {
-  border-color: rgba(143,180,216,0.30);
+  will-change: transform;
+  filter: brightness(1.04);
 }
 
 .b-catalog_entry .cover .image-decor {
-  border: none !important;
-  outline: 1px solid var(--line) !important;
+  border: 1px solid var(--line) !important;
+  outline: none !important;
   box-shadow:
     4px 4px 0 var(--black),
-    0 8px 18px rgba(0,0,0,0.16) !important;
+    0 8px 18px rgba(0,0,0,0.18) !important;
   border-radius: 0 !important;
   overflow: hidden !important;
   transition:
-    outline-color var(--duration) var(--ease-ui),
+    border-color var(--duration) var(--ease-ui),
     box-shadow var(--duration) var(--ease-ui);
 }
 
 .b-catalog_entry:hover .cover .image-decor {
-  outline-color: var(--steel) !important;
+  border-color: var(--steel-bright) !important;
   box-shadow:
     6px 6px 0 var(--black),
-    0 0 26px rgba(95,137,181,0.20) !important;
+    0 0 0 1px rgba(143, 180, 216, 0.25),
+    0 0 22px rgba(95, 137, 181, 0.28) !important;
 }
 
 .b-catalog_entry .cover .image-decor .image-cutter {
@@ -748,10 +661,6 @@ p,
   filter: contrast(1.045) saturate(0.93) brightness(0.98) !important;
 }
 
-
-/* =================================================================
-   15. BUTTONS
-   ================================================================= */
 .b-form input[type=submit],
 .b-button,
 .cancel {
@@ -801,10 +710,6 @@ p,
   box-shadow: none !important;
 }
 
-
-/* =================================================================
-   16. INPUTS / EDITOR
-   ================================================================= */
 input,
 select,
 button,
@@ -835,13 +740,13 @@ textarea:focus {
     0 0 14px rgba(95,137,181,0.11) !important;
 }
 
-
-/* =================================================================
-   17. STATS / RATE STATUS
-   ================================================================= */
 .b-stats_bar .bar {
-  height: 20px;
-  line-height: 20px;
+  display: flex;
+  gap: 2px;
+  padding: 1px;
+  height: 10px;
+  line-height: 10px;
+  font-size: 0;
   border: 1px solid var(--line);
   border-radius: 0 !important;
   background: var(--night-1);
@@ -849,9 +754,8 @@ textarea:focus {
   box-shadow: inset 2px 2px 0 rgba(0,0,0,0.55);
 }
 
-/* Solid status colors */
 .b-stats_bar .bar .first {
-  background: var(--line);
+  background: var(--line-bright);
 }
 
 .b-stats_bar .bar .second {
@@ -862,6 +766,13 @@ textarea:focus {
 .b-stats_bar .bar .third {
   background: var(--steel-bright) !important;
   color: var(--black);
+}
+
+.b-stats_bar .stat_names {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
 }
 
 .p-user_rates-index .list-lines tr td .ongoing {
@@ -877,20 +788,16 @@ textarea:focus {
   font-size: 13px;
 }
 
-
-/* =================================================================
-   18. BADGES / SPOILERS / QUOTES
-   ================================================================= */
 .menu .unread-count,
 .menu .contest {
-  background: var(--amber);
-  color: var(--night-0) !important;
-  border: 1px solid var(--black);
+  background: rgba(95, 137, 181, 0.22);
+  color: var(--steel-bright) !important;
+  border: 1px solid var(--steel);
   border-radius: 0 !important;
   padding: 2px 6px;
   box-shadow:
     2px 2px 0 var(--black),
-    0 0 10px rgba(241,167,74,0.28);
+    0 0 8px rgba(95,137,181,0.25);
 }
 
 .b-spoiler label,
@@ -936,10 +843,6 @@ textarea:focus {
   text-underline-offset: 3px;
 }
 
-
-/* =================================================================
-   19. COMMENTS / MESSAGES
-   ================================================================= */
 .b-comment,
 .b-message,
 .b-topic,
@@ -989,10 +892,6 @@ textarea:focus {
   margin: 8px 0 !important;
 }
 
-
-/* =================================================================
-   20. LOGOS / TOOLTIP / NOTIFIER
-   ================================================================= */
 .p-animes-show .studio-logo,
 .p-mangas-show .studio-logo,
 .p-ranobe-show .studio-logo,
@@ -1005,18 +904,51 @@ textarea:focus {
   border-radius: 0 !important;
 }
 
+.tooltip,
+.tipsy {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
 .tooltip-inner,
 .b-catalog_entry-tooltip,
 .tipsy-inner {
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%),
-    var(--night-2) !important;
-  color: var(--steel-bright) !important;
-  border: 1px solid var(--steel-dark) !important;
-  outline: none !important;
+  background-color: var(--night-2) !important;
+  background-image:
+    linear-gradient(90deg, var(--steel-bright) 8px, transparent 8px),
+    linear-gradient(180deg, var(--steel-bright) 8px, transparent 8px),
+    linear-gradient(270deg, var(--steel-bright) 8px, transparent 8px),
+    linear-gradient(180deg, var(--steel-bright) 8px, transparent 8px),
+    linear-gradient(90deg, var(--steel-bright) 8px, transparent 8px),
+    linear-gradient(0deg, var(--steel-bright) 8px, transparent 8px),
+    linear-gradient(270deg, var(--steel-bright) 8px, transparent 8px),
+    linear-gradient(0deg, var(--steel-bright) 8px, transparent 8px),
+    linear-gradient(180deg, rgba(95,137,181,0.08), transparent 36%) !important;
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right,
+    0 0 !important;
+  background-size:
+    10px 2px, 2px 10px,
+    10px 2px, 2px 10px,
+    10px 2px, 2px 10px,
+    10px 2px, 2px 10px,
+    100% 100% !important;
+  background-repeat: no-repeat !important;
+  color: var(--text) !important;
+  border: 1px solid var(--steel) !important;
+  outline: 1px solid var(--black) !important;
   border-radius: 0 !important;
-  box-shadow: 5px 5px 0 var(--black), var(--shadow-soft) !important;
-  padding: 10px 12px !important;
+  box-shadow:
+    6px 6px 0 var(--black),
+    0 12px 30px rgba(0,0,0,0.55),
+    0 0 20px rgba(95,137,181,0.16) !important;
+  padding: 12px 14px !important;
   font-family: var(--font-ui) !important;
   font-size: 11px !important;
   letter-spacing: 0.5px;
@@ -1024,7 +956,9 @@ textarea:focus {
 
 .b-catalog_entry-tooltip .inner,
 .b-catalog_entry-tooltip .inner-inner,
-.tooltip-inner .inner {
+.tooltip-inner .inner,
+.tooltip-inner .b-tooltip,
+.tooltip-inner .tooltip-details {
   background: transparent !important;
   border: none !important;
   outline: none !important;
@@ -1040,12 +974,12 @@ textarea:focus {
   display: none !important;
 }
 
-.b-catalog_entry-tooltip img {
-  border: none !important;
+.b-catalog_entry-tooltip img,
+.tooltip-inner img {
+  border: 1px solid var(--line-bright) !important;
   outline: none !important;
   border-radius: 0 !important;
-  box-shadow: 2px 2px 0 var(--black) !important;
-  margin-bottom: 5px;
+  box-shadow: 3px 3px 0 var(--black) !important;
 }
 
 .b-catalog_entry-tooltip .image-decor,
@@ -1075,10 +1009,6 @@ textarea:focus {
   box-shadow: 5px 5px 0 var(--black);
 }
 
-
-/* =================================================================
-   21. ACTIVITY GRAPH
-   ================================================================= */
 .b-graph {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
@@ -1115,10 +1045,6 @@ textarea:focus {
   background-color: var(--line) !important;
 }
 
-
-/* =================================================================
-   22. SCROLLBAR
-   ================================================================= */
 * {
   scrollbar-width: thin;
   scrollbar-color: #2b3b4f var(--night-0);
@@ -1144,10 +1070,6 @@ textarea:focus {
     repeating-linear-gradient(180deg, var(--steel-dark) 0 4px, var(--steel) 4px 8px);
 }
 
-
-/* =================================================================
-   23. CRT OVERLAY
-   ================================================================= */
 html::after {
   content: "";
   position: fixed;
@@ -1167,72 +1089,72 @@ html::after {
   will-change: opacity;
 }
 
-
-/* =================================================================
-   24. CRT TELEVISION
-   ================================================================= */
 @keyframes tv-channels {
   0%, 12.99% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-1);
-    background-position: right 10px bottom 7px, center, 0 0, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-1);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 0, center;
   }
   14.28%, 27.27% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-2);
-    background-position: right 10px bottom 7px, center, 0 33%, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-2);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 33%, center;
   }
   28.57%, 41.56% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-3);
-    background-position: right 10px bottom 7px, center, 0 66%, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-3);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 66%, center;
   }
   42.85%, 55.84% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-4);
-    background-position: right 10px bottom 7px, center, 0 20%, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-4);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 20%, center;
   }
   57.14%, 70.13% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-5);
-    background-position: right 10px bottom 7px, center, 0 80%, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-5);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 80%, center;
   }
   71.42%, 84.41% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-6);
-    background-position: right 10px bottom 7px, center, 0 50%, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-6);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 50%, center;
   }
   85.71%, 100% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-7);
-    background-position: right 10px bottom 7px, center, 0 90%, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-7);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 90%, center;
   }
 }
 
 @keyframes tv-flicker {
   0%, 100% {
-    filter: saturate(0.82) contrast(1.10) brightness(0.90);
+    filter: saturate(0.84) contrast(1.12) brightness(0.92);
     opacity: 1;
   }
   47% {
-    filter: saturate(0.80) contrast(1.12) brightness(0.94);
+    filter: saturate(0.82) contrast(1.14) brightness(0.95);
     opacity: 0.985;
   }
   49% {
-    filter: saturate(0.84) contrast(1.08) brightness(0.88);
+    filter: saturate(0.86) contrast(1.08) brightness(0.88);
     opacity: 0.96;
   }
   52% {
-    filter: saturate(0.81) contrast(1.11) brightness(0.92);
+    filter: saturate(0.83) contrast(1.12) brightness(0.92);
     opacity: 1;
   }
 }
 
 body.p-profiles-show::before {
-  --tv-led: radial-gradient(circle, #72b89a 0 1px, rgba(114,184,154,0.82) 2px, transparent 5px);
-  --tv-vignette: radial-gradient(ellipse at center, transparent 54%, rgba(0,0,0,0.76) 100%);
-  --tv-scan: repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0 1px, transparent 1px 3px);
+  --tv-led: radial-gradient(circle, #72b89a 0 1px, rgba(114,184,154,0.85) 2px, transparent 5px);
+  --tv-led-amber: radial-gradient(circle, #f1a74a 0 1px, rgba(241,167,74,0.55) 2px, transparent 4px);
+  --tv-grille: repeating-linear-gradient(90deg, rgba(5,7,10,0.75) 0 2px, rgba(255,255,255,0.06) 2px 4px);
+  --tv-glare: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.025) 20%, transparent 46%);
+  --tv-vignette: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.82) 100%);
+  --tv-scan: repeating-linear-gradient(0deg, rgba(0,0,0,0.26) 0 1px, transparent 1px 3px);
 
   content: "" !important;
+  box-sizing: border-box !important;
   position: fixed !important;
   z-index: 99996 !important;
   right: 22px !important;
   bottom: 20px !important;
-  width: 188px !important;
-  height: 132px !important;
+  width: 208px !important;
+  height: 168px !important;
   display: block !important;
   pointer-events: none !important;
   will-change: filter, opacity;
@@ -1241,56 +1163,53 @@ body.p-profiles-show::before {
   padding: 8px 8px 24px 8px !important;
   border: 2px solid #040608 !important;
   border-radius: 6px !important;
-  background-color: #111822 !important;
+  background-color: #141c27 !important;
 
-  background-origin: padding-box, content-box, content-box, content-box !important;
-  background-clip: padding-box, content-box, content-box, content-box !important;
-  background-size: 8px 8px, 100% 100%, 100% 100%, cover !important;
-  background-repeat: no-repeat, no-repeat, repeat, no-repeat !important;
+  background-origin: padding-box, padding-box, padding-box, content-box, content-box, content-box, content-box !important;
+  background-clip: padding-box, padding-box, padding-box, content-box, content-box, content-box, content-box !important;
+  background-size: 8px 8px, 6px 6px, 34px 7px, 100% 100%, 100% 100%, 100% 100%, cover !important;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat !important;
   image-rendering: auto !important;
 
-  filter: saturate(0.82) contrast(1.10) brightness(0.90) !important;
+  filter: saturate(0.84) contrast(1.12) brightness(0.92) !important;
   box-shadow:
-    inset 1px 1px 2px rgba(255,255,255,0.13),
-    inset -2px -2px 7px rgba(0,0,0,0.72),
+    inset 1px 1px 2px rgba(255,255,255,0.16),
+    inset -2px -2px 7px rgba(0,0,0,0.78),
     8px 8px 0 var(--black),
-    0 10px 26px rgba(0,0,0,0.24) !important;
+    0 12px 28px rgba(0,0,0,0.34) !important;
 
   animation:
     tv-channels 35s infinite step-end,
     tv-flicker 4.6s infinite steps(1, end) !important;
 }
 
-
-/* =================================================================
-   25. GHOST IN THE SHELL HUD
-   ================================================================= */
 body.p-profiles-show::after {
   content: " ";
   position: fixed !important;
-  z-index: 99998 !important; 
+  z-index: 99998 !important;
   display: block !important;
   top: auto !important;
   right: auto !important;
   margin: 0 !important;
   transform: none !important;
-  left: 20px !important;
-  bottom: 30px !important;
-  width: 180px !important;
-  padding-bottom: 6px !important;
+  left: 22px !important;
+  bottom: 20px !important;
+  width: 190px !important;
+  padding: 8px 12px 10px !important;
   color: var(--steel) !important;
   font-family: 'IBM_VGA8', monospace !important;
   font-size: 11px !important;
   letter-spacing: 1px !important;
   text-shadow: 0 0 5px var(--steel-glow) !important;
-  border-bottom: 2px solid var(--line) !important;
-  box-shadow: 0 4px 0 -2px var(--black) !important;
+  background-color: rgba(13, 19, 29, 0.88) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 4px 4px 0 var(--black) !important;
   pointer-events: none !important;
-  
+
   background-image: linear-gradient(90deg, var(--steel) 0%, var(--steel-bright) 100%) !important;
   background-repeat: no-repeat !important;
   background-position: bottom left !important;
-  
+
   animation: gits-loader 7s infinite linear !important;
 }
 
@@ -1311,10 +1230,6 @@ body.p-profiles-show::after {
   body.p-profiles-show::after { display: none !important; }
 }
 
-
-/* =================================================================
-   26. POSTER COLLECTION
-   ================================================================= */
 body.p-profiles-show .profile-head::after,
 body.p-profiles-show .c-brief::after,
 body.p-profiles-show .c-brief::before,
@@ -1343,15 +1258,15 @@ body.p-profiles-show .profile-content::after {
 }
 
 @keyframes sys-float-smooth {
-  0% { 
-    transform: translateY(0); 
-    box-shadow: 4px 4px 0 var(--black); 
+  0% {
+    transform: translateY(0);
+    box-shadow: 4px 4px 0 var(--black);
     filter: brightness(0.85) saturate(0.8);
     border-color: var(--line);
   }
-  100% { 
-    transform: translateY(-12px); 
-    box-shadow: 8px 8px 0 var(--black), 0 0 20px var(--steel-glow); 
+  100% {
+    transform: translateY(-12px);
+    box-shadow: 8px 8px 0 var(--black), 0 0 20px var(--steel-glow);
     filter: brightness(1.1) saturate(1.1);
     border-color: var(--steel);
   }
@@ -1368,27 +1283,21 @@ body.p-profiles-show .profile-content::before { animation-delay: -2.8s !importan
 body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important; }
 
 @media screen and (min-width: 1201px) {
-  body.p-profiles-show .profile-head::after { left: 20px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-akira-1.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .l-page::before { left: 20px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-akira-2.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .l-footer::before { left: 20px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-ghost-in-the-shell.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .profile-head::after { left: 20px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-akira-1.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .l-page::before { left: 20px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-akira-2.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .l-footer::before { left: 20px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-ghost-in-the-shell.jpg") center/cover no-repeat !important; }
 }
 
 @media screen and (min-width: 1551px) {
-  body.p-profiles-show .c-brief::after { left: 190px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-01.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .l-page::after { left: 190px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-02.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .l-footer::after { left: 190px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-03.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .c-brief::before { left: 360px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-nausicaa.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .profile-content::before { left: 360px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-04.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .profile-content::after { left: 360px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://gitlab.com/perdanga/shiki-theme/-/raw/main/assets/poster-05.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .c-brief::after { left: 190px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-01.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .l-page::after { left: 190px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-02.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .l-footer::after { left: 190px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-03.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .c-brief::before { left: 360px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-nausicaa.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .profile-content::before { left: 360px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-04.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .profile-content::after { left: 360px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-05.jpg") center/cover no-repeat !important; }
 }
 
-
-/* =================================================================
-   27. RESPONSIVE BREAKPOINTS
-   ================================================================= */
-/* For standard 16:9 displays (1920px and below) */
 @media screen and (max-width: 2250px) {
-  /* Move 3rd poster column to the right edge with vertical centering */
   body.p-profiles-show .c-brief::before {
     left: auto !important;
     right: 20px !important;
@@ -1405,16 +1314,14 @@ body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important
     top: calc(50% + 55px) !important;
   }
 
-  /* Position TV set underneath posters cleanly without overlap */
   body.p-profiles-show::before {
     right: 15px !important;
     bottom: 15px !important;
-    width: 160px !important;
-    height: 112px !important;
+    width: 180px !important;
+    height: 148px !important;
   }
 }
 
-/* Hide outer poster columns below 1550px to prevent blocking main content */
 @media screen and (max-width: 1550px) {
   body.p-profiles-show .c-brief::before,
   body.p-profiles-show .profile-content::before,
@@ -1459,8 +1366,8 @@ body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important
   body.p-profiles-show::before {
     right: 10px !important;
     bottom: 10px !important;
-    width: 118px !important;
-    height: 83px !important;
+    width: 130px !important;
+    height: 103px !important;
     padding: 4px 4px 12px 4px !important;
   }
 
@@ -1479,10 +1386,6 @@ body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important
   }
 }
 
-
-/* =================================================================
-   28. ACCESSIBILITY & PERFORMANCE
-   ================================================================= */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1494,10 +1397,6 @@ body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important
   }
 }
 
-
-/* =================================================================
-   29. FINAL COMPATIBILITY RESET
-   ================================================================= */
 .cc,
 .b-block_list {
   border: none !important;
@@ -1516,24 +1415,23 @@ body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important
   backdrop-filter: none !important;
 }
 
-
-/* =================================================================
-   30. VCR OSD — ANALOG PLAY MODULE
-   ================================================================= */
-
-/* REC indicator above the CRT TV on profile pages */
-body.p-profiles-show .profile-head .c-brief header::before {
+html:has(> body.p-profiles-show)::before {
   content: "● REC";
   position: fixed;
-  right: 22px;
-  bottom: 166px;
+  right: 212px;
+  bottom: 171px;
   z-index: 99997;
   pointer-events: none;
   font-family: var(--font-ui);
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 1.5px;
+  padding: 2px 4px;
   color: var(--red);
-  text-shadow: 0 0 8px rgba(216, 102, 109, 0.55);
+  background: rgba(5, 7, 10, 0.55);
+  border: 1px solid rgba(216, 102, 109, 0.35);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 8px rgba(216, 102, 109, 0.65);
+  transform: translate(100%, 100%);
   animation: rec-blink 1.6s steps(1, end) infinite;
 }
 
@@ -1543,27 +1441,29 @@ body.p-profiles-show .profile-head .c-brief header::before {
 }
 
 @media screen and (min-width: 721px) and (max-width: 2250px) {
-  body.p-profiles-show .profile-head .c-brief header::before {
-    right: 15px;
-    bottom: 141px;
+  html:has(> body.p-profiles-show)::before {
+    right: 177px;
+    bottom: 146px;
   }
 }
 
 @media screen and (min-width: 721px) and (max-height: 860px) {
-  body.p-profiles-show .profile-head .c-brief header::before {
+  html:has(> body.p-profiles-show)::before {
     display: none;
   }
 }
 
 @media screen and (max-width: 720px) {
-  body.p-profiles-show .profile-head .c-brief header::before {
-    right: 10px;
-    bottom: 107px;
+  html:has(> body.p-profiles-show)::before {
+    right: 128px;
+    bottom: 102px;
+    font-size: 8px;
+    padding: 1px 3px;
   }
 }
 
 @media screen and (max-width: 480px) {
-  body.p-profiles-show .profile-head .c-brief header::before {
+  html:has(> body.p-profiles-show)::before {
     display: none;
   }
 }
