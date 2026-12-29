@@ -815,19 +815,16 @@ textarea:focus {
 }
 
 .b-stats_bar .bar .first {
-  background-color: var(--line);
-  background-image: repeating-linear-gradient(90deg, transparent 0 10px, rgba(5, 7, 10, 0.35) 10px 12px);
+  background: var(--line);
 }
 
 .b-stats_bar .bar .second {
-  background-color: var(--steel) !important;
-  background-image: repeating-linear-gradient(90deg, transparent 0 10px, rgba(5, 7, 10, 0.28) 10px 12px) !important;
+  background: var(--steel) !important;
   color: var(--black);
 }
 
 .b-stats_bar .bar .third {
-  background-color: var(--steel-bright) !important;
-  background-image: repeating-linear-gradient(90deg, transparent 0 10px, rgba(5, 7, 10, 0.25) 10px 12px) !important;
+  background: var(--steel-bright) !important;
   color: var(--black);
 }
 
@@ -1374,7 +1371,7 @@ body.p-profiles-show::after {
   transform: none !important;
   left: 20px !important;
   bottom: 30px !important;
-  width: 180px !important;
+  width: 215px !important;
   padding-bottom: 6px !important;
   color: var(--steel) !important;
   font-family: 'IBM_VGA8', monospace !important;
@@ -1389,20 +1386,20 @@ body.p-profiles-show::after {
   background-repeat: no-repeat !important;
   background-position: bottom left !important;
   
-  animation: gits-loader 7s infinite linear !important;
+  animation: gits-loader 14s infinite linear !important;
 }
 
 @keyframes gits-loader {
-  0%   { content: "NET_DIVE // INITIATE"; background-size: 0% 2px; filter: none; }
-  15%  { content: "SYS.REQ // 24%"; background-size: 24% 2px; }
-  30%  { content: "DECRYPT // 45%"; background-size: 45% 2px; }
-  45%  { content: "SYNC_RATE // 68%"; background-size: 68% 2px; }
-  60%  { content: "SYNC_RATE // 89%"; background-size: 89% 2px; }
-  75%  { content: "GHOST_DUB // 99%"; background-size: 99% 2px; }
-  80%  { content: "ACCESS // GRANTED"; background-size: 100% 2px; filter: brightness(1.8) drop-shadow(0 0 8px var(--steel)); opacity: 1; }
-  90%  { content: "ACCESS // GRANTED"; background-size: 100% 2px; opacity: 1; }
-  95%  { content: "ACCESS // GRANTED"; background-size: 100% 2px; opacity: 0; }
-  100% { content: "NET_DIVE // INITIATE"; background-size: 0% 2px; opacity: 0; }
+  0%   { content: "MIND_REWIND // INIT"; background-size: 0% 2px; filter: none; }
+  14%  { content: "MEM.SEEK // 2017"; background-size: 18% 2px; }
+  28%  { content: "GHOST_SCAN // 2019"; background-size: 36% 2px; }
+  42%  { content: "MEMORY_DRIFT // 2022"; background-size: 56% 2px; }
+  56%  { content: "REWIND // 2024"; background-size: 74% 2px; }
+  70%  { content: "SYNC_ERA // 2026"; background-size: 92% 2px; }
+  80%  { content: "GHOST // LOCKED"; background-size: 100% 2px; filter: brightness(1.8) drop-shadow(0 0 8px var(--steel)); opacity: 1; }
+  90%  { content: "GHOST // LOCKED"; background-size: 100% 2px; opacity: 1; }
+  95%  { content: "GHOST // LOCKED"; background-size: 100% 2px; opacity: 0; }
+  100% { content: "MIND_REWIND // INIT"; background-size: 0% 2px; opacity: 0; }
 }
 
 @media screen and (max-width: 1200px) {
