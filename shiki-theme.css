@@ -597,6 +597,8 @@ p,
 .b-comments > .headline::after { content: "// COMMS_CHANNEL" !important; color: var(--steel) !important; }
 .c-description .subheadline::after,
 .b-description .subheadline::after { display: none !important; }
+.c-info-right .subheadline::after,
+.c-info-right .headline::after { content: "// DATA" !important; font-size: 9px !important; letter-spacing: 0.5px !important; }
 
 .b-catalog_entry {
   position: relative;
@@ -900,39 +902,46 @@ textarea:focus {
   overflow: visible !important;
 }
 
-.b-db_entry .c-poster .b-poster,
-.b-db_entry .c-image img {
+.b-db_entry .c-poster {
   position: relative;
-  border: 4px solid var(--line) !important;
+  display: inline-block;
+  padding: 3px;
+  background: var(--night-0);
+  border: 3px solid var(--steel-dark) !important;
   outline: 1px solid var(--black) !important;
-  border-radius: 0 !important;
-  background: var(--night-2);
   box-shadow:
     6px 6px 0 var(--black),
-    0 0 18px rgba(95, 137, 181, 0.14) !important;
+    0 0 18px rgba(95, 137, 181, 0.16) !important;
   transition:
     border-color var(--duration) var(--ease-ui),
     box-shadow var(--duration) var(--ease-ui),
     transform var(--duration) var(--ease-snap);
 }
 
-.b-db_entry .c-poster .b-poster::after {
+.b-db_entry .c-poster img {
+  display: block;
+  border: 1px solid var(--black) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.b-db_entry .c-poster::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 3px;
   pointer-events: none;
   background:
     linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 38%),
     repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0 1px, transparent 1px 3px);
 }
 
-.b-db_entry .c-poster .b-poster:hover,
-.b-db_entry .c-image img:hover {
-  border-color: var(--steel) !important;
+.b-db_entry .c-poster:hover {
+  border-color: var(--steel-bright) !important;
   transform: translate(-2px, -2px);
   box-shadow:
     8px 8px 0 var(--black),
-    0 0 24px rgba(95, 137, 181, 0.28) !important;
+    0 0 24px rgba(95, 137, 181, 0.30) !important;
 }
 
 .tooltip,
