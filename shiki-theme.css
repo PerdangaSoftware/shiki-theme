@@ -423,10 +423,27 @@ p,
 
 .p-profiles .profile-head .c-brief header h1::before {
   content: "ID // ";
-  color: var(--amber);
+  color: var(--steel);
   font-size: 0.78em;
   letter-spacing: 2px;
-  text-shadow: 0 0 10px rgba(241, 167, 74, 0.45);
+  text-shadow: 0 0 8px var(--steel-glow);
+}
+
+.p-profiles .profile-head .c-brief header h1.aliases::before,
+.p-profiles .profile-head .c-brief header h1 .aliases::before {
+  color: var(--steel) !important;
+  opacity: 0.78;
+  transition:
+    color var(--duration-fast) var(--ease-ui),
+    opacity var(--duration-fast) var(--ease-ui),
+    text-shadow var(--duration-fast) var(--ease-ui);
+}
+
+.p-profiles .profile-head .c-brief header h1.aliases:hover::before,
+.p-profiles .profile-head .c-brief header h1 .aliases:hover::before {
+  color: var(--steel-bright) !important;
+  opacity: 1;
+  text-shadow: 0 0 8px var(--steel-glow);
 }
 
 .p-profiles .profile-head .c-brief header h1::after {
@@ -798,16 +815,19 @@ textarea:focus {
 }
 
 .b-stats_bar .bar .first {
-  background: var(--line);
+  background-color: var(--line);
+  background-image: repeating-linear-gradient(90deg, transparent 0 10px, rgba(5, 7, 10, 0.35) 10px 12px);
 }
 
 .b-stats_bar .bar .second {
-  background: var(--steel) !important;
+  background-color: var(--steel) !important;
+  background-image: repeating-linear-gradient(90deg, transparent 0 10px, rgba(5, 7, 10, 0.28) 10px 12px) !important;
   color: var(--black);
 }
 
 .b-stats_bar .bar .third {
-  background: var(--steel-bright) !important;
+  background-color: var(--steel-bright) !important;
+  background-image: repeating-linear-gradient(90deg, transparent 0 10px, rgba(5, 7, 10, 0.25) 10px 12px) !important;
   color: var(--black);
 }
 
@@ -1170,6 +1190,9 @@ body.p-ranobe-show header.head::after {
 .b-graph {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(143, 180, 216, 0.045) 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(90deg, rgba(143, 180, 216, 0.025) 0 1px, transparent 1px 42px);
 }
 
 .b-graph .bar,
