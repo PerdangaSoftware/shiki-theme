@@ -421,6 +421,14 @@ p,
     0 0 16px rgba(5,7,10,0.9) !important;
 }
 
+.p-profiles .profile-head .c-brief header h1::before {
+  content: "ID // ";
+  color: var(--amber);
+  font-size: 0.78em;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(241, 167, 74, 0.45);
+}
+
 .p-profiles .profile-head .c-brief header h1::after {
   content: "\25AE";
   display: inline-block;
@@ -429,6 +437,40 @@ p,
   color: var(--steel-bright);
   text-shadow: 0 0 8px var(--steel-glow);
   animation: caret-blink 1.1s steps(1) infinite;
+}
+
+.p-profiles .profile-actions a {
+  transition:
+    color var(--duration-fast) var(--ease-ui),
+    transform var(--duration-fast) var(--ease-snap),
+    text-shadow var(--duration-fast) var(--ease-ui);
+}
+
+.p-profiles .profile-actions a:hover {
+  color: var(--steel-bright) !important;
+  transform: translateY(-2px);
+  text-shadow: 0 0 10px rgba(143, 180, 216, 0.45);
+}
+
+.p-profiles .c-history .entry {
+  border-left: 2px solid transparent;
+  padding-left: 6px;
+  transition:
+    border-color var(--duration-fast) var(--ease-ui),
+    background-color var(--duration-fast) var(--ease-ui),
+    transform var(--duration-fast) var(--ease-snap);
+}
+
+.p-profiles .c-history .entry:hover {
+  border-left-color: var(--steel-bright);
+  background: rgba(95, 137, 181, 0.06);
+  transform: translateX(3px);
+}
+
+.p-profiles .c-history .entry img {
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 2px 0 var(--black);
 }
 
 @keyframes caret-blink {
