@@ -86,13 +86,13 @@
   --color-completed: var(--amber);
   --color-dropped: var(--red);
 
-  --tv-channel-1: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-1.gif");
-  --tv-channel-2: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-2.gif");
-  --tv-channel-3: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-3.gif");
-  --tv-channel-4: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-4.gif");
-  --tv-channel-5: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-5.gif");
-  --tv-channel-6: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-6.gif");
-  --tv-channel-7: url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/tv-channel-7.gif");
+  --tv-channel-1: url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/tv-channel-1.gif");
+  --tv-channel-2: url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/tv-channel-2.gif");
+  --tv-channel-3: url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/tv-channel-3.gif");
+  --tv-channel-4: url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/tv-channel-4.gif");
+  --tv-channel-5: url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/tv-channel-5.gif");
+  --tv-channel-6: url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/tv-channel-6.gif");
+  --tv-channel-7: url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/tv-channel-7.gif");
 }
 
 @font-face {
@@ -381,7 +381,7 @@ p,
       transparent 1px,
       transparent 4px
     ),
-    url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/cover-wallhaven.jpg") !important;
+    url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/cover-wallhaven.jpg") !important;
   background-size: cover, cover, cover, 100% 100%, cover !important;
   background-position: center, center, center, center, center !important;
   content: "" !important;
@@ -741,12 +741,8 @@ textarea:focus {
 }
 
 .b-stats_bar .bar {
-  display: flex;
-  gap: 2px;
-  padding: 1px;
-  height: 10px;
-  line-height: 10px;
-  font-size: 0;
+  height: 20px;
+  line-height: 20px;
   border: 1px solid var(--line);
   border-radius: 0 !important;
   background: var(--night-1);
@@ -790,14 +786,14 @@ textarea:focus {
 
 .menu .unread-count,
 .menu .contest {
-  background: rgba(95, 137, 181, 0.22);
-  color: var(--steel-bright) !important;
-  border: 1px solid var(--steel);
+  background: var(--amber);
+  color: var(--night-0) !important;
+  border: 1px solid var(--black);
   border-radius: 0 !important;
   padding: 2px 6px;
   box-shadow:
     2px 2px 0 var(--black),
-    0 0 8px rgba(95,137,181,0.25);
+    0 0 10px rgba(241,167,74,0.28);
 }
 
 .b-spoiler label,
@@ -1283,18 +1279,18 @@ body.p-profiles-show .profile-content::before { animation-delay: -2.8s !importan
 body.p-profiles-show .profile-content::after { animation-delay: -0.4s !important; }
 
 @media screen and (min-width: 1201px) {
-  body.p-profiles-show .profile-head::after { left: 20px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-akira-1.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .l-page::before { left: 20px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-akira-2.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .l-footer::before { left: 20px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-ghost-in-the-shell.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .profile-head::after { left: 20px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/poster-akira-1.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .l-page::before { left: 20px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/poster-akira-2.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .l-footer::before { left: 20px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/poster-ghost-in-the-shell.jpg") center/cover no-repeat !important; }
 }
 
 @media screen and (min-width: 1551px) {
-  body.p-profiles-show .c-brief::after { left: 190px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-01.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .l-page::after { left: 190px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-02.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .l-footer::after { left: 190px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-03.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .c-brief::before { left: 360px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-nausicaa.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .profile-content::before { left: 360px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-04.jpg") center/cover no-repeat !important; }
-  body.p-profiles-show .profile-content::after { left: 360px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://cdn.jsdelivr.net/gh/PerdangaSoftware/shiki-theme@main/assets/poster-05.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .c-brief::after { left: 190px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/poster-01.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .l-page::after { left: 190px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/poster-02.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .l-footer::after { left: 190px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/poster-03.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .c-brief::before { left: 360px !important; top: calc(50% - 336px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/poster-nausicaa.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .profile-content::before { left: 360px !important; top: calc(50% - 105px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/poster-04.jpg") center/cover no-repeat !important; }
+  body.p-profiles-show .profile-content::after { left: 360px !important; top: calc(50% + 126px) !important; background: linear-gradient(rgba(9,13,20,0.2), rgba(9,13,20,0.2)), url("https://raw.githubusercontent.com/PerdangaSoftware/shiki-theme/main/assets/poster-05.jpg") center/cover no-repeat !important; }
 }
 
 @media screen and (max-width: 2250px) {
