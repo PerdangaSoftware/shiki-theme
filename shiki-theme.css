@@ -607,23 +607,10 @@ p,
     box-shadow var(--duration) var(--ease-ui);
 }
 
-.b-catalog_entry::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border: 1px solid transparent;
-  transition: border-color var(--duration) var(--ease-ui);
-}
-
 .b-catalog_entry:hover {
   transform: translateY(-4px);
   z-index: 10;
   filter: brightness(1.03);
-}
-
-.b-catalog_entry:hover::after {
-  border-color: rgba(143,180,216,0.30);
 }
 
 .b-catalog_entry .cover .image-decor {
@@ -907,14 +894,24 @@ textarea:focus {
   border-radius: 0 !important;
 }
 
+.tooltip,
+.tipsy,
+.b-tooltip {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
 .tooltip-inner,
 .b-catalog_entry-tooltip,
 .tipsy-inner {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%),
+    linear-gradient(180deg, rgba(95,137,181,0.06), transparent 36%),
     var(--night-2) !important;
   color: var(--steel-bright) !important;
-  border: 1px solid var(--steel-dark) !important;
+  border: 1px solid var(--steel) !important;
   outline: none !important;
   border-radius: 0 !important;
   box-shadow: 5px 5px 0 var(--black), var(--shadow-soft) !important;
@@ -926,7 +923,10 @@ textarea:focus {
 
 .b-catalog_entry-tooltip .inner,
 .b-catalog_entry-tooltip .inner-inner,
-.tooltip-inner .inner {
+.tooltip-inner .inner,
+.tooltip-inner .b-tooltip,
+.tooltip-inner .tooltip-details,
+.tooltip-inner .b-catalog_entry-tooltip {
   background: transparent !important;
   border: none !important;
   outline: none !important;
@@ -942,8 +942,9 @@ textarea:focus {
   display: none !important;
 }
 
-.b-catalog_entry-tooltip img {
-  border: none !important;
+.b-catalog_entry-tooltip img,
+.tooltip-inner img {
+  border: 1px solid var(--line-bright) !important;
   outline: none !important;
   border-radius: 0 !important;
   box-shadow: 2px 2px 0 var(--black) !important;
@@ -1059,58 +1060,61 @@ html::after {
 
 @keyframes tv-channels {
   0%, 12.99% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-1);
-    background-position: right 10px bottom 7px, center, 0 0, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-1);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 0, center;
   }
   14.28%, 27.27% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-2);
-    background-position: right 10px bottom 7px, center, 0 33%, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-2);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 33%, center;
   }
   28.57%, 41.56% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-3);
-    background-position: right 10px bottom 7px, center, 0 66%, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-3);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 66%, center;
   }
   42.85%, 55.84% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-4);
-    background-position: right 10px bottom 7px, center, 0 20%, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-4);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 20%, center;
   }
   57.14%, 70.13% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-5);
-    background-position: right 10px bottom 7px, center, 0 80%, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-5);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 80%, center;
   }
   71.42%, 84.41% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-6);
-    background-position: right 10px bottom 7px, center, 0 50%, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-6);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 50%, center;
   }
   85.71%, 100% {
-    background-image: var(--tv-led), var(--tv-vignette), var(--tv-scan), var(--tv-channel-7);
-    background-position: right 10px bottom 7px, center, 0 90%, center;
+    background-image: var(--tv-led), var(--tv-led-amber), var(--tv-grille), var(--tv-glare), var(--tv-vignette), var(--tv-scan), var(--tv-channel-7);
+    background-position: right 10px bottom 7px, right 22px bottom 7px, left 10px bottom 7px, center, center, 0 90%, center;
   }
 }
 
 @keyframes tv-flicker {
   0%, 100% {
-    filter: saturate(0.82) contrast(1.10) brightness(0.90);
+    filter: saturate(0.84) contrast(1.12) brightness(0.92);
     opacity: 1;
   }
   47% {
-    filter: saturate(0.80) contrast(1.12) brightness(0.94);
+    filter: saturate(0.82) contrast(1.14) brightness(0.95);
     opacity: 0.985;
   }
   49% {
-    filter: saturate(0.84) contrast(1.08) brightness(0.88);
+    filter: saturate(0.86) contrast(1.08) brightness(0.88);
     opacity: 0.96;
   }
   52% {
-    filter: saturate(0.81) contrast(1.11) brightness(0.92);
+    filter: saturate(0.83) contrast(1.12) brightness(0.92);
     opacity: 1;
   }
 }
 
 body.p-profiles-show::before {
-  --tv-led: radial-gradient(circle, #72b89a 0 1px, rgba(114,184,154,0.82) 2px, transparent 5px);
-  --tv-vignette: radial-gradient(ellipse at center, transparent 54%, rgba(0,0,0,0.76) 100%);
-  --tv-scan: repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0 1px, transparent 1px 3px);
+  --tv-led: radial-gradient(circle, #72b89a 0 1px, rgba(114,184,154,0.85) 2px, transparent 5px);
+  --tv-led-amber: radial-gradient(circle, #f1a74a 0 1px, rgba(241,167,74,0.55) 2px, transparent 4px);
+  --tv-grille: repeating-linear-gradient(90deg, rgba(5,7,10,0.75) 0 2px, rgba(255,255,255,0.06) 2px 4px);
+  --tv-glare: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.025) 20%, transparent 46%);
+  --tv-vignette: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.82) 100%);
+  --tv-scan: repeating-linear-gradient(0deg, rgba(0,0,0,0.26) 0 1px, transparent 1px 3px);
 
   content: "" !important;
   position: fixed !important;
@@ -1127,20 +1131,20 @@ body.p-profiles-show::before {
   padding: 8px 8px 24px 8px !important;
   border: 2px solid #040608 !important;
   border-radius: 6px !important;
-  background-color: #111822 !important;
+  background-color: #141c27 !important;
 
-  background-origin: padding-box, content-box, content-box, content-box !important;
-  background-clip: padding-box, content-box, content-box, content-box !important;
-  background-size: 8px 8px, 100% 100%, 100% 100%, cover !important;
-  background-repeat: no-repeat, no-repeat, repeat, no-repeat !important;
+  background-origin: padding-box, padding-box, padding-box, content-box, content-box, content-box, content-box !important;
+  background-clip: padding-box, padding-box, padding-box, content-box, content-box, content-box, content-box !important;
+  background-size: 8px 8px, 6px 6px, 32px 6px, 100% 100%, 100% 100%, 100% 100%, cover !important;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat !important;
   image-rendering: auto !important;
 
-  filter: saturate(0.82) contrast(1.10) brightness(0.90) !important;
+  filter: saturate(0.84) contrast(1.12) brightness(0.92) !important;
   box-shadow:
-    inset 1px 1px 2px rgba(255,255,255,0.13),
-    inset -2px -2px 7px rgba(0,0,0,0.72),
+    inset 1px 1px 2px rgba(255,255,255,0.15),
+    inset -2px -2px 7px rgba(0,0,0,0.78),
     8px 8px 0 var(--black),
-    0 10px 26px rgba(0,0,0,0.24) !important;
+    0 10px 26px rgba(0,0,0,0.28) !important;
 
   animation:
     tv-channels 35s infinite step-end,
